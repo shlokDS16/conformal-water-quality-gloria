@@ -1425,6 +1425,39 @@ class Builder:
         for st in list(doc.element.body.iter(qn("w:rStyle"))):
             if st.get(qn("w:val")) in ("Hyperlink", "FollowedHyperlink"):
                 st.getparent().remove(st)
+        # 2026-10-20 (user request): every external link (reference DOIs and URLs, the data
+        # availability statement, the code URL) is visibly a link, blue and underlined, matching
+        # the PDF, which now colours URL links (hyperref urlcolor). Internal links stay plain.
+        self.ext_links_styled = 0
+        for link in doc.element.body.iter(qn("w:hyperlink")):
+            if link.get(qn("r:id")) is None:
+                continue
+            for r in link.iter(qn("w:r")):
+                rpr = r.find(qn("w:rPr"))
+                if rpr is None:
+                    rpr = OxmlElement("w:rPr")
+                    r.insert(0, rpr)
+                for tag in ("w:color", "w:u"):
+                    for old in rpr.findall(qn(tag)):
+                        rpr.remove(old)
+                color = OxmlElement("w:color")
+                color.set(qn("w:val"), "0033CC")
+                under = OxmlElement("w:u")
+                under.set(qn("w:val"), "single")
+                # CT_RPr child order: ... color, spacing, w, kern, position, sz, szCs, highlight, u ...
+                after_color = [qn(t) for t in ("w:spacing", "w:w", "w:kern", "w:position", "w:sz",
+                                                "w:szCs", "w:highlight", "w:u", "w:effect", "w:bdr",
+                                                "w:shd", "w:fitText", "w:vertAlign", "w:rtl", "w:cs",
+                                                "w:em", "w:lang", "w:eastAsianLayout", "w:specVanish",
+                                                "w:oMath")]
+                after_u = after_color[after_color.index(qn("w:u")) + 1:]
+                for el, later in ((color, after_color), (under, after_u)):
+                    nxt = next((c for c in rpr if c.tag in later), None)
+                    if nxt is None:
+                        rpr.append(el)
+                    else:
+                        nxt.addprevious(el)
+            self.ext_links_styled += 1
 
         for section in doc.sections:
             section.page_width = PAGE_W

@@ -40,6 +40,7 @@ FIGS = {  # name: intended width in the final layout
     "fig08_nominal_levels": "double",
     "fig09_calibration_budget": "double",
     "fig10_sensor_noise": "double",
+    "fig_satellite": "double",
     "figA1_targets": "single",
     "figA2_wbsize": "single",
     "figA3_wbcoverage_ecdf": "double",

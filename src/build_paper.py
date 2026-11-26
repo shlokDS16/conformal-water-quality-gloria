@@ -4,9 +4,13 @@
 latexmk is unusable on this machine (MiKTeX cannot find a Perl script engine), so the
 equivalent manual sequence is run: pdflatex, bibtex, pdflatex, pdflatex.
 
-Usage:  python src/build_paper.py [--tex paper/main.tex]
+Usage:  python src/build_paper.py [--supplement] [--tex paper/main.tex]
 Prints: exit codes, page count, and the counts of errors, overfull boxes, undefined
 references and "Float too large" messages found in main.log.
+
+--supplement builds paper/supplementary.pdf instead (jobname "supplementary"); it first runs
+src/sync_supplement_refs.py, which copies the numbers of the article's labels from main.aux into
+the supplement, so build the article first. The default build of main.tex is unchanged.
 """
 from __future__ import annotations
 
@@ -47,9 +51,17 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=str(ROOT / "paper"))
     ap.add_argument("--jobname", default="main")
+    ap.add_argument("--supplement", action="store_true",
+                    help="build paper/supplementary.tex (after syncing its references to main.aux)")
     args = ap.parse_args()
     d = Path(args.dir)
-    j = args.jobname
+    j = "supplementary" if args.supplement else args.jobname
+    if args.supplement:
+        r = subprocess.run([sys.executable, str(ROOT / "src" / "sync_supplement_refs.py")],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        print(r.stdout.strip())
+        if r.returncode:
+            print("sync_supplement_refs.py reported missing labels or no main.aux")
     codes = []
     codes.append(("pdflatex-1", run(["pdflatex", "-interaction=nonstopmode", f"{j}.tex"], d)))
     codes.append(("bibtex", run(["bibtex", j], d)))

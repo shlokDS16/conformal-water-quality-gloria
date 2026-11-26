@@ -1,0 +1,33 @@
+\begin{table}[!tp]
+\centering
+\caption{Point accuracy on the Sentinel-2 match-ups, $\pm$24\,h window: median absolute error in log$_{10}$ units, and bias in log$_{10}$ units (prediction minus observation), for satellite inputs (A) and in situ simulated MSI inputs of the same samples (R).}
+\label{tab:sat_point}
+\footnotesize\renewcommand{\arraystretch}{0.9}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Target & Model & Error A & Bias A & Error R & Bias R \\
+\midrule
+Chl-a & Constant median & 0.173 & +0.119 & 0.173 & +0.119 \\
+ & LightGBM & 0.271 & +0.226 & 0.270 & $-$0.262 \\
+ & Ridge & 0.242 & +0.186 & 0.216 & $-$0.203 \\
+ & NDCI & 0.151 & +0.107 & 0.293 & $-$0.291 \\
+ & OC-type ratio & 0.272 & $-$0.027 & 0.369 & +0.369 \\
+\addlinespace[2pt]
+TSS & Constant median & 0.275 & +0.255 & 0.275 & +0.255 \\
+ & LightGBM & 0.316 & +0.180 & 0.128 & $-$0.048 \\
+ & Ridge & 0.369 & +0.331 & 0.128 & +0.060 \\
+ & Nechad & 0.247 & +0.209 & 0.166 & $-$0.051 \\
+\addlinespace[2pt]
+$a_\mathrm{CDOM}(440)$ & Constant median & 0.405 & $-$0.401 & 0.405 & $-$0.401 \\
+ & LightGBM & 0.386 & $-$0.370 & 0.186 & $-$0.161 \\
+ & Ridge & 0.491 & $-$0.483 & 0.282 & $-$0.281 \\
+ & Band ratio & 0.353 & $-$0.305 & 0.283 & $-$0.283 \\
+\addlinespace[2pt]
+Secchi depth & Constant median & 0.153 & $-$0.138 & 0.153 & $-$0.138 \\
+ & LightGBM & 0.224 & $-$0.150 & 0.084 & +0.019 \\
+ & Ridge & 0.327 & $-$0.274 & 0.093 & $-$0.041 \\
+ & Band ratio & 0.175 & $-$0.062 & 0.118 & $-$0.040 \\
+\bottomrule
+\end{tabular}
+\end{table}

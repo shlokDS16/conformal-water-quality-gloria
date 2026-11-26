@@ -1,0 +1,21 @@
+\begin{table}[!tp]
+\centering
+\caption{Sensitivity of the Sentinel-2 match-up test to a $\pm$3\,h window (Chl-a and TSS). $a_\mathrm{CDOM}(440)$ and Secchi depth fall below the preregistered minimum for reporting (50 match-ups over 15 water bodies) and are not reported.}
+\label{tab:sat_w3}
+\footnotesize\renewcommand{\arraystretch}{0.9}
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lrr@{\hspace{8pt}}lrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{Coverage} & \multicolumn{3}{c}{Width factor} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Target & Match-ups & Water bodies & Interval method & R & A & C & R & A & C \\
+\midrule
+Chl-a & 13 & 4 & Split conformal & 0.883 & 0.741 & n.a. & 13.8 & 13.8 & n.a. \\
+ & & & CQR & 1.000 & 0.742 & n.a. & 16.4 & 18.0 & n.a. \\
+\addlinespace[2pt]
+TSS & 41 & 18 & Split conformal & 0.992 & 0.847 & 0.903 & 35.4 & 35.4 & 547 \\
+ & & & CQR & 0.997 & 0.874 & 0.900 & 23.2 & 54.9 & 197 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize Match-up flow (samples), window $\pm$3\,h: 2,311 eligible samples extracted, 648 with a Sentinel-2 acquisition within the window, 54 after the water and cloud mask, 47 final. $\alpha = 0.10$ (nominal coverage 0.90); coverage is averaged over test water bodies and then over 20 model seeds (arms A and R) or 200 random partitions of the water bodies (arm C). Width factor: median multiplicative width $10^{u-l}$. Arm R: the same intervals on the in situ simulated MSI reflectance of the same samples; arm A: on the Sentinel-2 Level-2A reflectance; arm C: recalibrated on half of the satellite water bodies and evaluated on the other half  (not computed for Chl-a: with two calibration water bodies the split-conformal interval at $\alpha = 0.10$ is infinite). Arms A and R share the split-conformal limits, so their widths are equal. 
+\end{table}

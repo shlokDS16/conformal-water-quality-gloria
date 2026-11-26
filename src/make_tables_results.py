@@ -322,7 +322,7 @@ def table3_point(S: Summary, sensors: list[str] | None = None) -> str:
         # src/make_supplementary.py now emits it and make_upload_package.py ships it, so the note
         # names the file itself.
         "Water-body protocol, primary population. MdSA and SSPB follow \\citet{Morley2018}; log-MAE, log-bias "
-        "and log-RMSE for the same cells are in Supplementary Table S1. "
+        "and log-RMSE for the same cells are in the data file Supplementary\\_Table\\_S1\\_point\\_errors.csv. "
         "Empirical rows appear only for the targets that define them (OC-type and NDCI for Chl-a, Nechad-type "
         "for TSS, band-ratio regressions for $a_\\mathrm{CDOM}(440)$ and Secchi depth). "
         "The refitted OC-type polynomial extrapolates without bound outside its training range of the band "
@@ -370,9 +370,8 @@ def table4_coverage(S: Summary) -> str:
             lines.append(" & ".join([rf"\quad {name}"] + cells) + r" \\")
     beta = beta_range(S, [(m, me) for m, me, _ in METHOD_ROWS])
     lines += footer(
-        "Subsampled calibration draws one sample per calibration water body "
-        "(single subsampling, \\citealp{Dunn2023}); pooled calibration uses every calibration row. "
-        "Interval scores are in Table~\\ref{tab:score}. "
+        "Subsampled calibration draws one sample per calibration water body; "
+        "pooled calibration uses every calibration row. "
         "For the conformal rows the theoretical mean coverage of the quantile rule, "
         "$\\lceil (1-\\alpha)(k+1) \\rceil / (k+1)$ for the realized $k$, is " + beta + ". "
         + inf_note(marked)

@@ -1,0 +1,10 @@
+rule,rows
+S2A/S2B rows,522500
+passed_qc,316877
+source not GLORIA or SeaBASS,316538
+not a lake-centroid coordinate,316538
+Chla value present and positive,113433
+"recommended, not outlier",23031
+"Rrs 492, 560, 665 positive",23027
+at least 5 km from every GLORIA station,22067
+"final (5435 sites, 2640 clusters)",22067

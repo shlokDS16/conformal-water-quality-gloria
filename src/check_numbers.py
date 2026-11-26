@@ -12,7 +12,10 @@ explicit table of CLAIMS: for each claim, the printed string as it must appear i
 the ledger keys it comes from, and the rounding to apply. Each claim is checked by resolving the
 keys from `tables/{summary,derived,data_summary,h2_power,confirmatory,conditional_shares}.csv`,
 formatting them with the stated rule, and requiring the result to equal the printed string AND that
-string to be present in the relevant block of `main.tex`.
+string to be present in the relevant block of `main.tex`. The "body" block is main.tex plus
+paper/supplementary.tex (session 5: statements about the power of the H2 test, the distance quintiles
+and Appendix A counts moved between the two files); the "abstract", "highlights" and "conclusions"
+blocks are read from main.tex only.
 
 Adding a number to the abstract or conclusions therefore requires adding a claim here, which is the
 point: an unledgered number cannot pass silently.
@@ -32,6 +35,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 TAB = ROOT / "tables"
 TEX = ROOT / "paper" / "main.tex"
+SUPP = ROOT / "paper" / "supplementary.tex"
 LEDGERS = ["summary.csv", "derived.csv", "data_summary.csv", "h2_power.csv",
            "confirmatory.csv", "conditional_shares.csv"]
 TARGETS = ["Chla", "TSS", "aCDOM440", "Secchi_depth"]
@@ -53,6 +57,12 @@ def load_ledger(tab: Path | None = None) -> dict[str, float]:
                 vals[str(k)] = float(v)
             except (TypeError, ValueError):
                 pass
+    # session 5: satellite test ledgers (results/satellite_v1). Absent in a release tree checked with --tables;
+    # the satellite claims are then skipped with a warning.
+    if tab is None or Path(tab) == TAB:
+        sys.path.insert(0, str(ROOT / "src"))
+        from make_tables_satellite import load_ledger as _sat_ledger
+        vals.update(_sat_ledger())
     return vals
 
 
@@ -177,13 +187,8 @@ def claims(vals: dict) -> list[tuple[str, str, str, str]]:
         "by at most " + fmt(math.ceil(
             vals["budget.local.earliest.common.augment.max_abs_cov_minus_global"] * 1e3) / 1e3, "d3"))
 
-    # ---- T04 (session 3): the introduction now states the two stable findings with their values
-    add("intro.cov_mdn", "body", "cover 0.676 to 0.748 against a nominal 0.90 under water-body hold-out",
-        "cover " + rng(vals, cell("mdn", "native", "cov_wb_mean"), "d3")
-        + " against a nominal 0.90 under water-body hold-out")
-    add("intro.worst", "body", "receives 0.468 to 0.594 from subsampled split conformal",
-        "receives " + rng(vals, cell("lgbm", "scp_gsub", "cov_worst_ge10_mean"), "d3")
-        + " from subsampled split conformal")
+    # ---- T04 (session 3) claims intro.cov_mdn and intro.worst removed in session 5: the Introduction
+    # results-preview paragraph was deleted in the 2026-10-20 trim (Guide: no summary of results there).
 
     # ---- V3: the corrected H2 cause sentence, in Results and in Limitations
     add("h2.dist_nominal", "body", "0.029 to 0.039",
@@ -239,6 +244,8 @@ def claims(vals: dict) -> list[tuple[str, str, str, str]]:
         + "\\% of quality-controlled spectra reach")
     add("appA.oa12", "body", "which 88\\% reach",
         "which " + fmt(vals["txt.srf.frac_spectra.Oa12"], "p0") + "\\% reach")
+    from check_numbers_satellite import satellite_claims
+    out += satellite_claims(vals)
     return out
 
 
@@ -252,13 +259,23 @@ BLOCK_RE = {
 def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--supplement", default=str(SUPP),
+                    help="supplementary source whose text is added to the 'body' block "
+                         "(default paper/supplementary.tex; pass '' to read main.tex only)")
     ap.add_argument("--tables", default=None,
                     help="directory holding the ledger CSVs (default: tables/). Point it at a "
                          "release tree to prove the deposit can reproduce every quoted number.")
     args = ap.parse_args()
     vals = load_ledger(Path(args.tables) if args.tables else None)
     tex = TEX.read_text(encoding="utf-8")
-    blocks = {"body": tex}
+    body = tex
+    if args.supplement and Path(args.supplement).exists():
+        body = tex + chr(10) + Path(args.supplement).read_text(encoding="utf-8")
+    blocks = {"body": body}
+    # session 5 review fixes: the satellite endpoint tables are generated files; their rows are claims too
+    for name, fn in (("table_prereg", "tableS_sat_prereg.tex"), ("table_aqcprereg", "tableS_sat_aqc_prereg.tex")):
+        pth = TAB / fn
+        blocks[name] = pth.read_text(encoding="utf-8") if pth.exists() else ""
     for name, pat in BLOCK_RE.items():
         m = re.search(pat, tex, re.S)
         blocks[name] = m.group(1) if m else ""

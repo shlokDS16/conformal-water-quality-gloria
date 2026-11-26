@@ -90,6 +90,8 @@ def check_pdf(p: Path) -> list[str]:
             print(f"      {k:9s} = {v!r}")
             continue
         intended = {"author": INTENDED_PDF_AUTHOR, "title": INTENDED_PDF_TITLE}.get(k, "")
+        if k == "title" and p.name == "Supplementary_Material.pdf":
+            intended = "Supplementary Material for: " + INTENDED_PDF_TITLE   # review fix M4: the title set by supplementary.tex
         mark = ""
         if v and v == intended:
             mark = "   [intended: single-anonymized review]"
@@ -198,6 +200,61 @@ def main() -> None:
     for h in st["highlights"]:
         if len(h) > 85:
             problems.append(f"highlight over 85 characters: {h}")
+
+    print()
+    print("=" * 78)
+    print("SUPPLEMENTARY MATERIAL AND PREREGISTRATION DIGESTS (review fixes M2, M4)")
+    print("=" * 78)
+    import hashlib
+    import fitz as _fitz
+    supp_dir = OUT / "07_Supplementary"
+    spdf = supp_dir / "Supplementary_Material.pdf"
+    src_pdf = ROOT / "paper" / "supplementary.pdf"
+    if not spdf.exists():
+        problems.append("07_Supplementary/Supplementary_Material.pdf is missing")
+        print("  Supplementary_Material.pdf: MISSING")
+    else:
+        d_up, d_src = _fitz.open(str(spdf)), _fitz.open(str(src_pdf))
+        print(f"  Supplementary_Material.pdf: {d_up.page_count} pages (paper/supplementary.pdf: {d_src.page_count})")
+        if d_up.page_count != d_src.page_count or spdf.read_bytes() != src_pdf.read_bytes():
+            problems.append("Supplementary_Material.pdf differs from paper/supplementary.pdf")
+        d_up.close()
+        d_src.close()
+    note = supp_dir / "Supplementary_Material.md"
+    if note.exists():
+        nt = note.read_text(encoding="utf-8")
+        for stale in ("Appendix C", "One file is uploaded", "Tables C.", "Table 5"):
+            if stale in nt:
+                problems.append(f"Supplementary_Material.md still contains the stale text {stale!r}")
+        if "Supplementary_Material.pdf" not in nt:
+            problems.append("Supplementary_Material.md does not name Supplementary_Material.pdf")
+    else:
+        problems.append("07_Supplementary/Supplementary_Material.md is missing")
+    zp = OUT / "06_LaTeX_Source" / "LaTeX_Source.zip"
+    if zp.exists():
+        with zipfile.ZipFile(zp) as z:
+            names = z.namelist()
+        print(f"  LaTeX_Source.zip: {len(names)} files; supplementary.tex {'present' if 'supplementary.tex' in names else 'MISSING'}")
+        if "supplementary.tex" not in names:
+            problems.append("LaTeX_Source.zip does not contain supplementary.tex")
+        if len(names) != len(set(names)):
+            problems.append("LaTeX_Source.zip has duplicate entries")
+    prereg = hashlib.sha256((ROOT / "research" / "PREREGISTRATION.md").read_bytes()).hexdigest().upper()
+    main_txt = TEX.read_text(encoding="utf-8")
+    tp_tex = (OUT / "02_Title_Page" / "Title_Page.tex").read_text(encoding="utf-8")
+    import docx as _docx
+    tp_docx = " ".join(p_.text for p_ in _docx.Document(str(OUT / "02_Title_Page" / "Title_Page.docx")).paragraphs)
+    for label, txt in (("main.tex", main_txt), ("Title_Page.tex", tp_tex), ("Title_Page.docx", tp_docx)):
+        has = prereg in txt.replace("\\seqsplit{", "").replace("}", "")
+        print(f"  current preregistration SHA256 in {label}: {'yes' if has else 'NO'}")
+        if not has:
+            problems.append(f"{label} does not carry the current SHA256 of research/PREREGISTRATION.md ({prereg})")
+    if "seven dated amendments" not in main_txt:
+        problems.append("main.tex does not state seven dated amendments")
+    cl = (OUT / "01_Cover_Letter" / "Cover_Letter.txt").read_text(encoding="utf-8")
+    for bad in ("shows that the in situ calibration", "v1.2.0"):
+        if (bad == "v1.2.0") != (bad in cl):
+            problems.append(f"cover letter: {'missing' if bad == 'v1.2.0' else 'still contains'} {bad!r}")
 
     print()
     print("=" * 78)

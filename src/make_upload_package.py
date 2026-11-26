@@ -38,9 +38,29 @@ AUTHORS = [
 ]
 REPO = "https://github.com/shlokDS16/conformal-water-quality-gloria"
 ZENODO = "10.5281/zenodo.22791748"   # concept DOI (resolves to the latest version); 22791749 is v1.0.0
+# Preregistration digests (review fix M2). The first is the file with Amendments 1 to 5 as frozen before the confirmatory
+# analysis (progress.md ledger, 2026-09-16); the second is computed from research/PREREGISTRATION.md (Amendments 1 to 7).
+PREREG_SHA_AMEND5 = "1CE64A822B74E5801E1C804B0BB6C2E838FF0AAE831E26BED8DDC4DC458AB5E6"
+SATELLITE_RELEASE_SENTENCE = ("The code and result summaries of the two satellite tests (Amendments 6 and 7) are in release v1.2.0 of "
+                              "the same GitHub repository and will be archived in the next version of the Zenodo record.")
+
+
+def prereg_sha_current() -> str:
+    return hashlib.sha256((ROOT / "research" / "PREREGISTRATION.md").read_bytes()).hexdigest().upper()
+
+
+def prereg_sentence_tex() -> str:
+    return (r"The SHA256 digest of the preregistration file with Amendments 1 to 5, as frozen before the confirmatory analysis, is "
+            r"\texttt{\seqsplit{" + PREREG_SHA_AMEND5 + r"}}. With Amendments 6 and 7, added for the satellite tests, it is "
+            r"\texttt{\seqsplit{" + prereg_sha_current() + r"}}.")
+
+
+def prereg_sentence() -> str:
+    return ("The SHA256 digest of the preregistration file with Amendments 1 to 5, as frozen before the confirmatory analysis, is "
+            + PREREG_SHA_AMEND5 + ". With Amendments 6 and 7, added for the satellite tests, it is " + prereg_sha_current() + ".")
 
 COVER_LETTER = """\
-13 October 2026
+28 November 2026
 
 Clément Mallet and Qihao Weng
 Editors-in-Chief
@@ -59,7 +79,7 @@ hyperspectral remote-sensing reflectance in the GLORIA compilation. Match-up dat
 many samples per water body, so a random split trains, calibrates and tests on the same lakes. \
 We therefore hold training, calibration and test water bodies disjoint, compare eleven interval \
 methods, and prove a finite-sample marginal coverage result for split conformal calibration \
-that draws one conformity score per calibration water body.
+that draws a single error score per calibration water body.
 
 The work fits this journal because it is about the reliability of a remote sensing retrieval \
 rather than about a new retrieval. It reports the evaluation protocol, the Sentinel-2 MSI and \
@@ -75,17 +95,29 @@ tested, including the valid ones: the worst test water body of a split received 
 0.594, and no variant closed the gap. Marginal validity is achievable and per-water-body \
 validity was not reached, so a validation report should state both.
 
+A descriptive test on 91 Sentinel-2 match-ups, below the size we preregistered, suggests that the \
+in situ calibration does not carry over to satellite reflectance: the same intervals gave \
+water-body-averaged coverage of 0.611 to 0.843 for chlorophyll-a and total suspended solids on \
+Sentinel-2 reflectance, against 0.909 or more on the in situ simulated reflectance of the same samples. \
+The chlorophyll-a result rests on 25 match-ups in six water bodies and is not informative, and the \
+bootstrap intervals for both targets contain 0.90, so we do not present the contrast as established. \
+We report it as descriptive, and a second, independent test is in the Supplementary Material \
+with the reason it is not interpretable. Secondary tables, figures and testing details are in a \
+Supplementary PDF.
+
 The analysis was preregistered before the confirmatory runs. None of the 16 preregistered \
-tests was rejected after multiplicity correction, and the non-inferiority test of conformal \
-validity had power 0.14 to 0.17, so the findings rest on effect sizes and descriptive \
+tests was rejected after correction for multiple testing, and the non-inferiority test of conformal \
+validity had a power of only 0.14 to 0.17, so the findings rest on effect sizes and descriptive \
 components rather than on confirmatory rejections. The manuscript says so in the abstract and \
 in the Results, and it keeps the results that went against our own preregistered \
 expectations.
 
-The code that reproduces every reported number, the water-body grouping table, the split \
-definitions and the result ledgers are public on GitHub and archived on Zenodo under the \
-concept DOI 10.5281/zenodo.22791748, which resolves to the latest version. GLORIA itself is \
-publicly available from PANGAEA and is cited as a dataset.
+The code that reproduces every reported number except the satellite tests, the water-body \
+grouping table, the split definitions and the result ledgers are public on GitHub and archived \
+on Zenodo under the concept DOI 10.5281/zenodo.22791748, which resolves to the latest version. \
+The code and result summaries of the satellite tests are in release v1.2.0 of the same GitHub \
+repository and will be archived in the next Zenodo version. GLORIA itself is publicly \
+available from PANGAEA and is cited as a dataset.
 
 We confirm that this work is original, that it has not been published previously, and that it \
 is not under consideration for publication elsewhere. Both authors have read and approved the \
@@ -106,44 +138,58 @@ rmanjula@vit.ac.in
 SUPPLEMENTARY_NOTE = """\
 # Supplementary material
 
-One file is uploaded as supplementary material at the Attach/Upload Files step:
+Two files are uploaded at the Attach/Upload Files step, both with the Editorial Manager item type
+"Supplementary Material":
 
 | File | What it holds | Where the manuscript calls for it |
 |---|---|---|
-| `Supplementary_Table_S1_point_errors.csv` | log-MAE, log-bias and log-RMSE, with MdSA, SSPB and the repeat count, for every cell Table 5 prints: water-body protocol, primary population, three sensor configurations, eight point models, four targets (63 rows) | the note under Table 5 |
+| `Supplementary_Material.pdf` | the Supplementary PDF, built from `paper/supplementary.tex`: Sections S1 to S10, Tables S1 to S16, Figs. S1 to S6, Algorithms S1 and S2 | the "Supplementary Section / Table / Fig. S..." pointers in the manuscript and the cover letter |
+| `Supplementary_Table_S1_point_errors.csv` | log-MAE, log-bias and log-RMSE, with MdSA, SSPB and the repeat count, for every cell Table 4 prints: water-body protocol, primary population, three sensor configurations, eight point models, four targets (63 rows). Optional: the manuscript does not cite it | Table 4 |
 
-Produced by `src/make_supplementary.py` from `tables/summary.csv`. Values are copied at full
-stored precision; nothing is recomputed.
+The PDF is produced by `python src/build_paper.py --supplement`; the CSV by `src/make_supplementary.py` from
+`tables/summary.csv`, at full stored precision, with nothing recomputed. The LaTeX source of the Supplementary PDF
+(`supplementary.tex`, its tables and `figS_*` figures) is in `06_LaTeX_Source/LaTeX_Source.zip` beside the manuscript source.
 
-## Everything else stays in the manuscript or in the deposit
+## Where the material sits
 
 | Material | Where it is |
 |---|---|
-| Notation tables | Appendix A, Tables A.1 and A.2 |
-| Band simulation, spectral response functions, irradiance | Appendix A, Tables A.3 and A.4, Fig. A.1 |
-| Proofs | Appendix B, Lemmas B.1 and B.2, Eqs. (B.1) to (B.3) |
-| Results at the other two nominal levels, both multispectral sensors, interval score | Appendix C, Tables C.1 to C.5 |
-| Per-water-body conditional coverage and nearest-neighbor distance | Appendix C, Figs. C.1 and C.2 |
+| Realized split sizes, statistical testing details (Holm, intersection-union, power of H2) | Supplementary Sections S1 and S2, Table S1 |
+| Results at the other two nominal levels | Supplementary Section S3, Tables S2 and S3, Fig. S1 |
+| Both multispectral sensors, interval scores, simulated noise sweep | Supplementary Section S4, Tables S4 to S6, Figs. S2 and S3 |
+| Local calibration budget, across-seed spread, sensitivity analyses | Supplementary Section S5, Tables S7 and S8 |
+| Per-water-body conditional coverage, water-body sizes, nearest-neighbor distance | Supplementary Section S6, Figs. S4 to S6 |
+| Hyperparameters, implementation, algorithms | Supplementary Section S7, Algorithms S1 and S2 |
+| Notation tables | Supplementary Section S8, Tables S9 and S10 |
+| Sentinel-2 match-up test: other targets, the 3 h window, point accuracy, all preregistered endpoints | Supplementary Section S9, Tables S11 to S14 |
+| AquaCorr-Global test (not used as evidence) | Supplementary Section S10, Tables S15 and S16 |
+| Band simulation, spectral response functions, irradiance | Appendix A of the manuscript, Tables A.1 and A.2 |
+| Proofs | Appendix B of the manuscript, Lemmas B.1 and B.2 |
 | The water-body grouping table named in Section 2.2 | the deposit, `data/interim/wb_groups.csv` |
-| Code that reproduces every reported number | https://github.com/shlokDS16/conformal-water-quality-gloria |
-| Code, derived data, splits, per-split endpoint files, result ledgers | Zenodo, concept DOI 10.5281/zenodo.22791748 |
+| Code that reproduces every reported number except the satellite tests | https://github.com/shlokDS16/conformal-water-quality-gloria |
+| Code and result summaries of the satellite tests (`src/satellite/`, `results/satellite_v1/*.csv`) | the same GitHub repository, release v1.2.0; they will be archived in the next Zenodo version (not in version 1.1.0) |
+| Code, derived data, splits, result ledgers, budget results | Zenodo, concept DOI 10.5281/zenodo.22791748 (latest version 1.1.0, 10.5281/zenodo.23330963) |
+| Per-split result archives of the core, CV+, sensitivity and noise experiments | Zenodo version 1.0.0, 10.5281/zenodo.22791749 (unchanged; checksums in the manifest of version 1.1.0) |
 | The raw GLORIA compilation (not redistributed) | PANGAEA, doi:10.1594/PANGAEA.948492 |
 
-The Zenodo deposit is about 1.36 GiB across 13 files, far larger than a submission system is
+The Zenodo deposit is about 1.36 GiB across 13 files in the two versions, far larger than a submission system is
 meant to carry, which is why it is a citation and not an upload.
 
 ## Status of the Zenodo record at submission time
 
 The record is **public**. The concept DOI 10.5281/zenodo.22791748 resolves to the latest
-version; version 1.0.0 (10.5281/zenodo.22791749, published 2026-09-16) predates the review fixes
-and is superseded by the version that holds the files of `release/zenodo/`. See
-`research/DATA_AVAILABILITY.md` and `submission/ZENODO_SETUP.md`.
+version, 1.1.0 (10.5281/zenodo.23330963, published 2026-10-13), which holds the nine small files
+of `release/zenodo/`. Version 1.0.0 (10.5281/zenodo.22791749, published 2026-09-16) holds the four
+large result archives, which did not change; its code and ledgers predate the review fixes. Neither version holds
+the satellite-test code or result summaries: those are in the GitHub release v1.2.0 and are to be archived in the
+next Zenodo version, and the manuscript and cover letter say so. See `research/DATA_AVAILABILITY.md` and
+`submission/ZENODO_SETUP.md`.
 
 ## If the editor asks for more
 
 Do not build a new file. Point the editor at the GitHub repository and the Zenodo record, or
 upload `submission/upload_ISPRS/06_LaTeX_Source/LaTeX_Source.zip`, which holds the complete
-typesetting source.
+typesetting source of the manuscript and the Supplementary PDF.
 """
 
 
@@ -279,11 +325,14 @@ def write_title_page_docx(path: Path) -> None:
     # Guide compliance G20 (2026-10-12): the Guide asks that acknowledgements are not put on the
     # title page; they stay in the manuscript, before the references.
     para(d, "Data availability: The GLORIA compilation is publicly available from PANGAEA. The "
-            "code that reproduces every result reported here, the water-body grouping table, "
-            "the split definitions, the per-split endpoint files and the derived result ledgers "
+            "code that reproduces every result reported here except the satellite tests, the water-body grouping table, "
+            "the split definitions and the derived result ledgers "
             "are available on GitHub at " + REPO + " and are archived on Zenodo under the "
             "concept DOI " + ZENODO + ", which resolves to the latest version of the public "
-            "record.", space_after=6)
+            "record, 1.1.0. The per-split result files of the calibration-budget experiment "
+            "are in that version. Those of the other four experiment sets are unchanged since "
+            "version 1.0.0 and are held there (DOI 10.5281/zenodo.22791749); the manifest of "
+            "version 1.1.0 lists their checksums. " + SATELLITE_RELEASE_SENTENCE + " " + prereg_sentence(), space_after=6)
 
     clear_docx_metadata(d)
     d.save(str(path))
@@ -298,6 +347,7 @@ TITLE_PAGE_TEX = r"""%% Title page with author details, ISPRS Journal of Photogr
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{xurl}
+\usepackage{seqsplit}
 
 \journal{ISPRS Journal of Photogrammetry and Remote Sensing}
 
@@ -349,10 +399,12 @@ of the published article.
 \section*{Data availability}
 The GLORIA compilation of in situ hyperspectral remote-sensing reflectance and paired
 water-quality measurements is publicly available from PANGAEA. The code that reproduces every
-result reported here, the water-body grouping table, the split definitions, the per-split
+result reported here except the satellite tests, the water-body grouping table, the split definitions, the per-split
 endpoint files and the derived result ledgers are available on GitHub at
 \url{REPO_GOES_HERE} and are archived on Zenodo under the concept digital object identifier
 (DOI) \texttt{ZENODO_GOES_HERE}, which resolves to the latest version of the public record.
+SATELLITE_GOES_HERE
+PREREG_GOES_HERE
 
 \end{document}
 """
@@ -362,7 +414,9 @@ def write_title_page_tex(path: Path) -> None:
     src = (TITLE_PAGE_TEX
            .replace("TITLE_GOES_HERE", TITLE)
            .replace("REPO_GOES_HERE", REPO)
-           .replace("ZENODO_GOES_HERE", ZENODO))
+           .replace("ZENODO_GOES_HERE", ZENODO)
+           .replace("SATELLITE_GOES_HERE", SATELLITE_RELEASE_SENTENCE)
+           .replace("PREREG_GOES_HERE", prereg_sentence_tex()))
     with path.open("w", encoding="utf-8", newline="") as f:
         f.write(src)
 
@@ -406,6 +460,40 @@ def copy_tree(src: Path, dst: Path) -> list[Path]:
             shutil.copy2(p, dst / p.name)
             out.append(dst / p.name)
     return out
+
+
+def add_supplement_source(dst: Path) -> list[Path]:
+    """Flatten paper/supplementary.tex (review fix M4): \\input tables and \\includegraphics figures are copied beside it.
+
+    supplementary.tex shares refs.bib with main.tex; its cross-references to the article are a literal \\mainref table,
+    so it compiles on its own (pdflatex, bibtex, pdflatex, pdflatex on supplementary.tex).
+    """
+    tex = ROOT / "paper" / "supplementary.tex"
+    raw = tex.read_text(encoding="utf-8")
+    written: list[Path] = []
+
+    def fi(m):
+        src = (tex.parent / m.group(1)).resolve()
+        shutil.copy2(src, dst / src.name)
+        written.append(dst / src.name)
+        return "\\input{%s}" % src.name
+
+    def fg(m):
+        src = (tex.parent / m.group(2)).resolve()
+        shutil.copy2(src, dst / src.name)
+        written.append(dst / src.name)
+        return "\\includegraphics%s{%s}" % (m.group(1) or "", src.name)
+
+    new = re.sub(r"\\input\{([^}]*)\}", fi, raw)
+    new = re.sub(r"\\includegraphics(\[[^\]]*\])?\{([^}]*)\}", fg, new)
+    with (dst / "supplementary.tex").open("w", encoding="utf-8", newline="") as f:
+        f.write(new)
+    written.append(dst / "supplementary.tex")
+    bbl = ROOT / "paper" / "supplementary.bbl"
+    if bbl.exists():
+        shutil.copy2(bbl, dst / bbl.name)
+        written.append(dst / bbl.name)
+    return written
 
 
 def build() -> None:
@@ -466,9 +554,10 @@ def build() -> None:
     # 06 LaTeX source, flat, plus a single archive for the LaTeX upload item
     d = OUT / "06_LaTeX_Source"
     files = copy_tree(SUB / "latex_source", d)
+    files += add_supplement_source(d)
     zpath = OUT / "06_LaTeX_Source" / "LaTeX_Source.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in files:
+        for p in sorted(set(files)):
             z.write(p, p.name)
 
     # 07 supplementary material
@@ -480,6 +569,8 @@ def build() -> None:
     from src.make_supplementary import OUT as SUPP_CSV, build as build_supp
     build_supp(ROOT / "tables" / "summary.csv", SUPP_CSV)
     shutil.copy2(SUPP_CSV, d / SUPP_CSV.name)
+    # review fix M4: the Supplementary PDF is the Supplementary Material file the manuscript points to
+    shutil.copy2(ROOT / "paper" / "supplementary.pdf", d / "Supplementary_Material.pdf")
     (d / "Supplementary_Material.md").write_text(SUPPLEMENTARY_NOTE, encoding="utf-8", newline="")
 
     print("built", OUT)

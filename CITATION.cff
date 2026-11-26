@@ -7,8 +7,8 @@ abstract: >-
   Secchi depth, aCDOM(440)) under water-body and regional shift, using the GLORIA dataset with
   Sentinel-2 MSI and Sentinel-3 OLCI band simulation.
 type: software
-version: "v1.1.0"
-date-released: "2026-10-13"
+version: "v1.2.0"
+date-released: "2026-11-27"
 license: MIT
 authors:
   - family-names: Goenka

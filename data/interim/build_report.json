@@ -1,7 +1,7 @@
 {
  "versions": {
   "python": "3.14.3",
-  "os": "Windows-11-10.0.26200-SP0",
+  "os": "Windows-11-10.0.26300-SP0",
   "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
   "numpy": "2.4.2",
   "pandas": "2.3.3",
@@ -1022,5 +1022,5 @@
    "sha256": "7de969f10dbdea9ff71a4585aa37e6f889a7685e3e60936c89b15647039f6b5a"
   }
  ],
- "elapsed_s": 14.1
+ "elapsed_s": 16.8
 }

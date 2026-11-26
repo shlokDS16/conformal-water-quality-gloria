@@ -1,4 +1,6 @@
 """Fig. 10: sensor comparison and simulated atmospheric-correction noise (double column).
+Session 5: rows 1 and 2 form the article figure; the noise sweep (row 3 below) is the separate
+supplementary figure figS_noise_sweep.
 
 Twelve panels, one column per target.
   Row 1: water-body-averaged coverage for hyperspectral, S2A MSI and S3A OLCI features under the
@@ -24,6 +26,7 @@ from . import resultsio as R
 from . import style as S
 
 NAME = "fig10_sensor_noise"
+NAME_SUPP = "figS_noise_sweep"
 ALPHA = R.ALPHA_PRIMARY
 PROTOCOL = "waterbody"
 METHODS = [("lgbm", "scp_gsub"), ("lgbm", "cqr_gsub")]
@@ -80,6 +83,8 @@ def noise_panel(ax, met, target, first: bool) -> None:
 
 
 def main() -> None:
+    """Session 5: the article carries rows 1 and 2 (panels a to h, this file's NAME); the noise
+    sweep (old row 3) is written to a separate figure for the Supplementary Material."""
     args = R.cli(__doc__)
     S.apply()
     met = R.metrics()
@@ -87,8 +92,8 @@ def main() -> None:
     d = d[[(m, h) in METHODS for m, h in zip(d["model"], d["method"])]]
     a = R.agg(d, ["cov_wb", "width_wb"], ["target", "sensor", "model", "method"])
 
-    fig, axes = plt.subplots(3, len(R.TARGETS), figsize=(S.DOUBLE_COL, 6.4))
-    fig.subplots_adjust(left=0.075, right=0.995, top=0.955, bottom=0.135, wspace=0.30, hspace=0.55)
+    fig, axes = plt.subplots(2, len(R.TARGETS), figsize=(S.DOUBLE_COL, 4.5))
+    fig.subplots_adjust(left=0.075, right=0.995, top=0.94, bottom=0.20, wspace=0.30, hspace=0.55)
     for j, target in enumerate(R.TARGETS):
         sensor_panel(axes[0, j], a, target, "cov_wb", first=(j == 0))
         axes[0, j].set_title(S.TARGET_SHORT[target], pad=4)
@@ -102,17 +107,27 @@ def main() -> None:
         R.log_plain(axes[1, j], "y")
         if j == 0:
             axes[1, j].set_ylabel("Median width")
-        noise_panel(axes[2, j], met, target, first=(j == 0))
-        axes[2, j].set_xlabel("Noise level $m$")
-        if j == 0:
-            axes[2, j].set_ylabel("Coverage")
-        for row in range(3):
-            S.panel_letter(axes[row, j], "abcdefghijkl"[row * len(R.TARGETS) + j], x=-0.02, y=1.01)
+        for row in range(2):
+            S.panel_letter(axes[row, j], "abcdefgh"[row * len(R.TARGETS) + j], x=-0.02, y=1.01)
     h1, l1 = axes[0, 0].get_legend_handles_labels()
-    h3, l3 = axes[2, 0].get_legend_handles_labels()
-    fig.legend(h1 + h3, l1 + l3, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.005),
+    fig.legend(h1, l1, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.005),
                handletextpad=0.4, columnspacing=1.2)
     S.save(fig, NAME, R.outdir_of(args))
+
+    # --- supplementary figure: noise sweep, one panel per target
+    fig, axes = plt.subplots(1, len(R.TARGETS), figsize=(S.DOUBLE_COL, 2.9))
+    fig.subplots_adjust(left=0.075, right=0.995, top=0.90, bottom=0.34, wspace=0.30)
+    for j, target in enumerate(R.TARGETS):
+        noise_panel(axes[j], met, target, first=(j == 0))
+        axes[j].set_title(S.TARGET_SHORT[target], pad=4)
+        axes[j].set_xlabel("Noise level $m$")
+        if j == 0:
+            axes[j].set_ylabel("Coverage")
+        S.panel_letter(axes[j], "abcd"[j], x=-0.02, y=1.01)
+    h3, l3 = axes[0].get_legend_handles_labels()
+    fig.legend(h3, l3, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.005),
+               handletextpad=0.4, columnspacing=1.2)
+    S.save(fig, NAME_SUPP, R.outdir_of(args))
 
 
 if __name__ == "__main__":

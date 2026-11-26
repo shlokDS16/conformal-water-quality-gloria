@@ -56,8 +56,8 @@ from src.make_submission import build as build_submission_archive
 ROOT = Path(__file__).resolve().parents[1]
 
 # Constants, not derived from the clock, so the build is reproducible.
-RELEASE_DATE = "2026-10-13"
-RELEASE_VERSION = "v1.1.0"
+RELEASE_DATE = "2026-11-27"   # session 5 review fixes: v1.2.0 adds the Sentinel-2 test (src/satellite, results/satellite_v1 summaries)
+RELEASE_VERSION = "v1.2.0"
 ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
 ZIP_LEVEL = 1  # result files are already-compressed parquet/npz; level 1 costs far less time
 
@@ -274,7 +274,9 @@ GITIGNORE = """# Raw third-party data: never committed. GLORIA is cited, not red
 data/raw/
 
 # Experiment output: about 1.55 GB, archived on Zenodo instead (see README.md).
-results/
+results/*
+!results/satellite_v1/
+results/satellite_v1/*.parquet
 logs/
 build/
 
@@ -407,6 +409,7 @@ note below).
 | `src/eval/` | coverage, width and conditional-coverage metrics |
 | `src/analysis/` | confirmatory tests, conditional shares, power analysis |
 | `src/figures/` | one script per figure, plus the legibility check and contact sheet |
+| `src/satellite/`, `results/satellite_v1/*.csv` | Sentinel-2 and AquaCorr-Global match-up tests (preregistration Amendments 6 and 7): code, ledger summaries and flow tables; the row-level parquet files are not released |
 | `src/run_experiment.py`, `src/run_budget.py` | experiment runners |
 | `src/make_summary.py`, `src/make_tables_data.py`, `src/make_tables_results.py` | ledger and table builders |
 | `src/make_submission.py`, `src/make_release.py` | archive and release builders |
@@ -686,6 +689,13 @@ def build_github(out: Path) -> dict:
     for f in sorted((ROOT / "figures").glob("fig*")):
         if f.is_file() and f.suffix.lower() in {".png", ".pdf"}:
             shutil.copy2(f, figures_dst / f.name)
+
+    # session 5 review fixes (M4): the Sentinel-2 test ledgers (summaries, flows, match-up table, derived keys), so
+    # that src/check_numbers.py can run from the release tree; the large row-level parquet files are not copied.
+    sat_dst = out / "results" / "satellite_v1"
+    sat_dst.mkdir(parents=True, exist_ok=True)
+    for f in sorted((ROOT / "results" / "satellite_v1").glob("*.csv")):
+        shutil.copy2(f, sat_dst / f.name)
 
     # generated files
     _write_text_keep_newlines(out / "LICENSE", MIT_LICENSE)

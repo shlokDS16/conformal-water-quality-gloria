@@ -3,7 +3,9 @@
 data/raw/
 
 # Experiment output: about 1.55 GB, archived on Zenodo instead (see README.md).
-results/
+results/*
+!results/satellite_v1/
+results/satellite_v1/*.parquet
 logs/
 build/
 

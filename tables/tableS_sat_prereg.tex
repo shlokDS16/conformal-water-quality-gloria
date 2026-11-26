@@ -1,0 +1,39 @@
+\begin{table}[!tp]
+\centering
+\caption{Sentinel-2 test, all preregistered coverage endpoints (Amendment 6), $\pm$24\,h window, $\alpha = 0.10$ unless stated, for the four targets: pooled coverage, coverage of the worst water body among those with at least 5 and at least 10 match-ups (number of such water bodies in parentheses), the cluster-bootstrap 95\% interval of the water-body-averaged coverage, and the water-body-averaged coverage at $\alpha = 0.05$ and $0.20$. Descriptive: no target reaches the preregistered minimum size.}
+\label{tab:sat_prereg}
+\scriptsize\renewcommand{\arraystretch}{0.9}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Target & Method & Arm & Pooled & Worst, $\ge$5 & Worst, $\ge$10 & Bootstrap 95\% & $\alpha=0.05$ & $\alpha=0.20$ \\
+\midrule
+Chl-a & Split & R & 0.884 & 0.843 (2) & 0.891 (1) & 1.000 to 1.000 & 0.977 & 0.779 \\
+ &  & A & 0.840 & 0.913 (2) & 0.923 (1) & 0.417 to 1.000 & 0.689 & 0.504 \\
+ & CQR & R & 0.994 & 0.986 (2) & 0.986 (1) & 1.000 to 1.000 & 1.000 & 0.936 \\
+ &  & A & 0.882 & 0.916 (2) & 0.955 (1) & 0.417 to 1.000 & 0.846 & 0.640 \\
+\addlinespace[2pt]
+TSS & Split & R & 0.984 & 0.985 (4) & 0.985 (2) & 1.000 to 1.000 & 0.999 & 0.906 \\
+ &  & A & 0.871 & 0.692 (4) & 0.695 (2) & 0.760 to 0.989 & 0.885 & 0.744 \\
+ &  & C & 0.943 & 0.977 (2.0) & 0.973 (1.0) & n.a. & 1.000 & 0.852 \\
+ & CQR & R & 0.966 & 0.959 (4) & 0.959 (2) & 0.955 to 1.000 & 0.986 & 0.894 \\
+ &  & A & 0.851 & 0.588 (4) & 0.610 (2) & 0.671 to 0.949 & 0.880 & 0.760 \\
+ &  & C & 0.947 & 0.954 (2.0) & 0.951 (1.0) & n.a. & 1.000 & 0.853 \\
+\addlinespace[2pt]
+$a_\mathrm{CDOM}(440)$ & Split & R & 0.985 & 0.967 (4) & 0.967 (2) & 0.995 to 1.000 & 1.000 & 0.877 \\
+ &  & A & 0.831 & 0.759 (4) & 0.772 (2) & 0.722 to 0.951 & 0.937 & 0.655 \\
+ &  & C & 0.928 & 0.955 (2.0) & 0.959 (1.0) & n.a. & 1.000 & 0.843 \\
+ & CQR & R & 0.980 & 0.956 (4) & 0.956 (2) & 0.929 to 1.000 & 0.998 & 0.854 \\
+ &  & A & 0.815 & 0.737 (4) & 0.754 (2) & 0.528 to 0.854 & 0.947 & 0.662 \\
+ &  & C & 0.933 & 0.958 (2.0) & 0.969 (1.0) & n.a. & 1.000 & 0.839 \\
+\addlinespace[2pt]
+Secchi depth & Split & R & 0.985 & 0.889 (6) & 0.962 (2) & 0.966 to 1.000 & 0.999 & 0.942 \\
+ &  & A & 0.779 & 0.000 (6) & 0.732 (2) & 0.557 to 0.878 & 0.870 & 0.615 \\
+ &  & C & 0.916 & 0.557 (3.1) & 0.987 (0.9) & n.a. & 1.000 & 0.846 \\
+ & CQR & R & 0.960 & 0.806 (6) & 0.900 (2) & 0.949 to 0.998 & 0.993 & 0.952 \\
+ &  & A & 0.787 & 0.000 (6) & 0.636 (2) & 0.708 to 0.960 & 0.883 & 0.644 \\
+ &  & C & 0.938 & 0.731 (3.1) & 0.981 (0.9) & n.a. & 1.000 & 0.850 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize Arm R: in situ simulated MSI input of the same samples; A: Sentinel-2 input; C: recalibration on half of the satellite water bodies (pooled coverage and worst-water-body coverage are means over 200 partitions; no bootstrap interval is defined). The bootstrap interval resamples water bodies and uses the intervals of model seed 0. Nominal coverage is 0.90, 0.95 and 0.80 in the last three columns.
+\end{table}

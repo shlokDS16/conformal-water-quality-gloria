@@ -20,11 +20,14 @@ from src import config
 
 LOG_FLOOR = 1e-5  # sr^-1; non-positive Rrs are floored before log10 (5.3 % of hyp rows have a value <= 0)
 
-SENSOR_PREFIX = {"hyp": "hyp_", "msi": "msi_", "olci": "olci_", "msi_strict": "msi_", "olci_strict": "olci_"}
+SENSOR_PREFIX = {"hyp": "hyp_", "msi": "msi_", "olci": "olci_", "msi_strict": "msi_", "olci_strict": "olci_",
+                 "msi_b234": "msi_"}
 SENSORS = ["hyp", "msi", "olci", "msi_strict", "olci_strict"]
 # Strict band sets (Amendment 1 item 1 sensitivity; AUDIT_3 A3-4): MSI B1-B4, OLCI Oa2-Oa10. They have no
 # red-edge band, so the NDCI ratio feature and the NDCI empirical baseline are not available for them.
 STRICT_SENSORS = {"msi_strict": "msi", "olci_strict": "olci"}
+# Three-band MSI set (B2-B4) for the AquaCorr-Global satellite test (prereg Amendment 7): no 443 nm, no red edge.
+MSI_B234_BANDS = ["B2", "B3", "B4"]
 
 BAND_ROLES = {
     "hyp": {"b443": "hyp_445", "b490": "hyp_490", "b510": "hyp_510", "g560": "hyp_560",
@@ -36,6 +39,7 @@ BAND_ROLES = {
 }
 BAND_ROLES["msi_strict"] = {**BAND_ROLES["msi"], "re705": None}
 BAND_ROLES["olci_strict"] = {**BAND_ROLES["olci"], "re705": None}
+BAND_ROLES["msi_b234"] = {**BAND_ROLES["msi"], "b443": None, "re705": None}
 
 
 def feature_columns(sensor: str) -> list[str]:
@@ -49,12 +53,14 @@ def feature_columns(sensor: str) -> list[str]:
         return [f"msi_{b}" for b in config.MSI_STRICT_BANDS]
     if sensor == "olci_strict":
         return [f"olci_{b}" for b in config.OLCI_STRICT_BANDS]
+    if sensor == "msi_b234":
+        return [f"msi_{b}" for b in MSI_B234_BANDS]
     raise ValueError(sensor)
 
 
 def complete_column(sensor: str) -> str | None:
     """Stored completeness flag in gloria.parquet; None for strict sets (completeness = all strict bands present)."""
-    return None if sensor in STRICT_SENSORS else f"complete_{sensor}"
+    return None if sensor in STRICT_SENSORS or sensor == "msi_b234" else f"complete_{sensor}"
 
 
 def complete_mask(g: pd.DataFrame, sensor: str) -> np.ndarray:

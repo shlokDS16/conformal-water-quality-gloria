@@ -1,0 +1,24 @@
+\begin{table}[!tp]
+\centering
+\caption{AquaCorr-Global Sentinel-2 test (Amendment 7), $\alpha = 0.10$: GLORIA-calibrated intervals on AquaCorr reflectance (A) and recalibration on $k$ AquaCorr clusters (C). Coverage is averaged over clusters and over 20 model seeds (A) or 200 partitions (C); the width factor is the median multiplicative width $10^{u-l}$. Not interpretable as evidence of satellite transfer (Section~\ref{supp:aqc}).}
+\label{tab:sat_aqc}
+\footnotesize\renewcommand{\arraystretch}{0.9}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Target & Arm & Coverage, split & Coverage, CQR & Width, split & Width, CQR \\
+\midrule
+Chl-a & A & 0.658 & 0.751 & 59.9 & 247 \\
+ & C, $k=10$ & 0.909 & 0.911 & $7.65\times10^{4}$ & $4.64\times10^{4}$ \\
+ & C, $k=20$ & 0.896 & 0.904 & $6.86\times10^{3}$ & $1.86\times10^{4}$ \\
+ & C, $k=50$ & 0.899 & 0.901 & $2.42\times10^{3}$ & $5.74\times10^{3}$ \\
+ & C, all & 0.901 & 0.901 & $1.42\times10^{3}$ & $3.00\times10^{3}$ \\
+\addlinespace[2pt]
+TSS & A & 0.403 & 0.532 & 35.8 & 91.9 \\
+ & C, $k=10$ & 0.910 & 0.906 & $3.35\times10^{4}$ & $7.99\times10^{3}$ \\
+ & C, $k=20$ & 0.899 & 0.902 & $9.26\times10^{3}$ & $4.22\times10^{3}$ \\
+ & C, $k=50$ & 0.902 & 0.902 & $5.65\times10^{3}$ & $2.71\times10^{3}$ \\
+ & C, all & 0.900 & 0.900 & $4.14\times10^{3}$ & $1.96\times10^{3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

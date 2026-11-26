@@ -291,6 +291,12 @@ AUTHOR_OVERRIDES = {
     # (given "Matsushita", family "Bunkei"). The published article, and the Crossref records of
     # 10.1016/j.rse.2021.112860 and 10.1038/s41597-023-01973-y, all print "Bunkei Matsushita".
     "Balasubramanian2020": {10},
+    # Zenodo version 1.1.0 (10.5281/zenodo.23330963, concept 10.5281/zenodo.22791748), published
+    # 2026-10-13: the second creator was entered with family name "R" and given name "Manjula"
+    # (DataCite: familyName "R", givenName "Manjula"). The author is R. Manjula, as on the title
+    # page of the manuscript, so the entry prints "Manjula, R.". Remove this line once the record
+    # metadata is corrected (a metadata edit does not change the DOI).
+    "GoenkaZenodo": {1},
 }
 
 
@@ -747,6 +753,8 @@ def main() -> int:
     ap.add_argument("--out", default=str(root / "research" / "REFERENCE_AUDIT.md"))
     ap.add_argument("--cache", default=str(root / "research" / ".refcache.json"))
     ap.add_argument("--blg", default=str(root / "paper" / "main.blg"))
+    ap.add_argument("--supplement", default=str(root / "paper" / "supplementary.tex"),
+                    help="supplementary source; keys cited only there count as cited ('' to ignore)")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--blg-only", action="store_true",
@@ -766,6 +774,15 @@ def main() -> int:
     entries = parse_bib(read_text(bib_path))
     tex = read_text(tex_path)
     cites = cited_keys(tex)
+    supp_path = Path(args.supplement) if args.supplement else None
+    if supp_path is not None and supp_path.exists():
+        # a key cited only in the supplement counts as cited: the supplement has its own
+        # reference list built from the same refs.bib
+        supp_cites = cited_keys(read_text(supp_path))
+        extra = sorted(k for k in supp_cites if k not in cites)
+        if extra:
+            print(f"[supplement] cited only in the supplement: {', '.join(extra)}")
+        cites = {**supp_cites, **cites}
 
     keys = [e["_key"] for e in entries]
     dupes = sorted({k for k in keys if keys.count(k) > 1})

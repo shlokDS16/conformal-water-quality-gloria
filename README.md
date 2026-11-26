@@ -4,7 +4,7 @@ Code and derived data for the manuscript submitted to the ISPRS Journal of Photo
 
 **Authors**: Shlok Kumar Goenka (<shlok.goenka2023@vitstudent.ac.in>) and R. Manjula (<rmanjula@vit.ac.in>, corresponding author),
 School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, 632014, Tamil Nadu, India.
-Version v1.1.0, 2026-10-13.
+Version v1.2.0, 2026-11-27.
 
 ## What the paper does
 
@@ -32,6 +32,7 @@ note below).
 | `src/eval/` | coverage, width and conditional-coverage metrics |
 | `src/analysis/` | confirmatory tests, conditional shares, power analysis |
 | `src/figures/` | one script per figure, plus the legibility check and contact sheet |
+| `src/satellite/`, `results/satellite_v1/*.csv` | Sentinel-2 and AquaCorr-Global match-up tests (preregistration Amendments 6 and 7): code, ledger summaries and flow tables; the row-level parquet files are not released |
 | `src/run_experiment.py`, `src/run_budget.py` | experiment runners |
 | `src/make_summary.py`, `src/make_tables_data.py`, `src/make_tables_results.py` | ledger and table builders |
 | `src/make_submission.py`, `src/make_release.py` | archive and release builders |

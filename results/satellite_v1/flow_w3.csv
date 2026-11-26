@@ -1,0 +1,8 @@
+rule,rows,samples
+extracted rows (sample x tile),2714,2311
+read without error,1500,1103
+|dt| <= 3 h,823,648
+"SCL water in all 9 pixels, no cloud or shadow",71,54
+all six bands valid,71,54
+B3 CV <= 0.15,64,47
+one acquisition per sample (smallest |dt|),47,47

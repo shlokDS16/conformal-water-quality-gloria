@@ -1,4 +1,5 @@
-"""Fig. 9: calibration budget (double column).
+"""Fig. 9: calibration budget (double column). Session 5: the bottom row (local budget) is a separate
+supplementary figure, figS_local_budget.
 
 Top row, one panel per target: the group-level budget. The x axis is the number of calibration
 water bodies drawn (10, 15, 20, 30, 40 and all); the marker is the mean over split seeds of the
@@ -25,6 +26,7 @@ from . import resultsio as R
 from . import style as S
 
 NAME = "fig09_calibration_budget"
+NAME_SUPP = "figS_local_budget"
 ALPHA = R.ALPHA_PRIMARY
 GROUP_METHODS = ["scp_gsub", "cqr_gsub"]
 GROUP_LABEL = {"scp_gsub": "Split conformal, subsampled", "cqr_gsub": "CQR, subsampled"}
@@ -102,6 +104,8 @@ def local_panel(ax, loc, target, first: bool) -> None:
 
 
 def main() -> None:
+    """Session 5: the article carries panels (a) to (d) only (this file's NAME); the local-level
+    panels (e) and (f) are written to a separate figure for the Supplementary Material."""
     args = R.cli(__doc__)
     S.apply()
     bud = R.budget("group")
@@ -109,8 +113,9 @@ def main() -> None:
     if len(loc):
         loc = loc[loc["order"] == "earliest"]
 
-    fig = plt.figure(figsize=(S.DOUBLE_COL, 4.6))
-    gs = fig.add_gridspec(2, 4, left=0.075, right=0.995, top=0.94, bottom=0.20, wspace=0.16, hspace=0.50)
+    # --- article figure: group-level budget, one row of four panels
+    fig = plt.figure(figsize=(S.DOUBLE_COL, 2.75))
+    gs = fig.add_gridspec(1, 4, left=0.075, right=0.995, top=0.90, bottom=0.30, wspace=0.16)
     top = [fig.add_subplot(gs[0, j]) for j in range(4)]
     for j, target in enumerate(R.TARGETS):
         group_panel(top[j], bud, target, first=(j == 0))
@@ -122,19 +127,26 @@ def main() -> None:
             top[j].set_ylabel("Coverage")
         top[j].set_xlabel("Calibration water bodies")
         S.panel_letter(top[j], "abcd"[j], x=-0.02, y=1.01)
-    bottom = [fig.add_subplot(gs[1, 0:2]), fig.add_subplot(gs[1, 2:4])]
+    h1, l1 = top[0].get_legend_handles_labels()
+    fig.legend(h1, l1, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.005), handletextpad=0.4,
+               columnspacing=1.2)
+    S.save(fig, NAME, R.outdir_of(args))
+
+    # --- supplementary figure: local time-forward budget, Chl-a and TSS
+    fig = plt.figure(figsize=(S.DOUBLE_COL, 2.75))
+    gs = fig.add_gridspec(1, 2, left=0.075, right=0.995, top=0.90, bottom=0.30, wspace=0.12)
+    bottom = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1])]
     for j, target in enumerate(["Chla", "TSS"]):
         local_panel(bottom[j], loc, target, first=(j == 0))
         bottom[j].set_title(f"{S.TARGET_SHORT[target]}, local calibration", pad=4)
         bottom[j].set_xlabel("Earliest dated samples added per test water body, $k$")
         if j == 0:
             bottom[j].set_ylabel("Coverage")
-        S.panel_letter(bottom[j], "ef"[j], x=-0.02, y=1.01)
-    h1, l1 = top[0].get_legend_handles_labels()
+        S.panel_letter(bottom[j], "ab"[j], x=-0.02, y=1.01)
     h2, l2 = bottom[0].get_legend_handles_labels()
-    fig.legend(h1 + h2, l1 + l2, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.005), handletextpad=0.4,
+    fig.legend(h2, l2, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.005), handletextpad=0.4,
                columnspacing=1.2)
-    S.save(fig, NAME, R.outdir_of(args))
+    S.save(fig, NAME_SUPP, R.outdir_of(args))
 
 
 if __name__ == "__main__":
