@@ -1,38 +1,33 @@
 cff-version: 1.2.0
 message: "If you use this software or the derived data, please cite the article and this software record."
-title: "Group-aware conformal calibration for water-quality retrieval: marginal validity under random water-body assignment and the conditional coverage gap: code and derived data"
+title: "Atmospheric correction residuals in model training versus conformal calibration for Sentinel-2 water-quality prediction intervals: code and derived data"
 abstract: >-
-  Code, derived data tables and reproduction instructions for the study of group-aware conformal
-  calibration for hyperspectral water-quality retrieval (chlorophyll-a, total suspended solids,
-  Secchi depth, aCDOM(440)) under water-body and regional shift, using the GLORIA dataset with
-  Sentinel-2 MSI and Sentinel-3 OLCI band simulation.
+  Code, preregistration, derived data and results ledger for the Sentinel-2 ACOLITE match-up test of
+  atmospheric-correction residuals used in model training versus conformal calibration of prediction
+  intervals for chlorophyll-a and total suspended solids, with GLORIA in situ reflectance and a
+  three-band replicate on AquaCorr-Global.
 type: software
-version: "v1.2.0"
-date-released: "2026-11-27"
+version: "v2.0.0"
+date-released: "2026-12-22"
 license: MIT
 authors:
   - family-names: Goenka
     given-names: "Shlok Kumar"
     email: shlok.goenka2023@vitstudent.ac.in
-    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, 632014, Tamil Nadu, India"
-    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"   # ORCID pending, add before release
-  - family-names: Manjula
-    given-names: "R."
-    email: rmanjula@vit.ac.in
-    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, 632014, Tamil Nadu, India"
-    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"   # ORCID pending, add before release
+    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India"
+  - family-names: Khekare
+    given-names: "Ganesh"
+    email: ganesh.khekare@vit.ac.in
+    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India"
 keywords:
   - water quality
   - conformal prediction
   - uncertainty quantification
-  - domain shift
-  - Sentinel-3 OLCI
+  - Sentinel-2
+  - atmospheric correction
   - chlorophyll-a
+  - total suspended solids
 repository-code: "https://github.com/shlokDS16/conformal-water-quality-gloria"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.22791748"
-    description: "Archived code, derived data and full result set (Zenodo concept DOI, resolves to the latest version)"
 references:
   - type: data
     title: "GLORIA - A global dataset of remote sensing reflectance and water quality from inland and coastal waters"

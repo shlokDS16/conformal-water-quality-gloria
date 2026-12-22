@@ -1,0 +1,12 @@
+target,hyp,what,est,lo,hi,rule,verdict,note,p_one_sided
+Chla,H11,"Delta_AC(B2, f0) > 0 (clean base, A2-0.10)",,,,CI lower > 0,not supported,,
+Chla,H11_fstar,"Delta_AC(B2, f*) (descriptive)",,,,descriptive,descriptive,,
+Chla,H13,TRC coverage CI lower >= 0.85 and point <= 0.95,0.9099693922168781,0.8303454306952339,0.9654678618277218,lo>=0.85 & est<=0.95,not supported,inf share 0.000,
+Chla,H14,interval score TRC - B2 < 0,0.038207863527299255,-0.06666016887448258,0.3064001199475378,CI upper < 0 (and inf share <= 0.5),not supported,,
+Chla,H14b,interval score TRC(f*) - B2(f0) < 0 (secondary),,,,CI upper < 0,not supported,,
+Chla,H13&H14,method claim (intersection-union),,,,H13 and H14,not supported,,
+Chla,H15:B7,interval score TRC - B7 < 0 (Holm over 4),0.18307660809434237,0.030453424387015406,0.6379757592093749,Holm 0.05,not supported,B7 inf share 0.000; reps 20,0.9940029985007496
+Chla,H15:B8,interval score TRC - B8 < 0 (Holm over 4),-0.26337176959296077,-1.6260091883982695,0.12681137852510815,Holm 0.05,not supported,B8 inf share 0.001; reps 20,0.2178910544727636
+Chla,H15:B9,interval score TRC - B9 < 0 (Holm over 4),,,,Holm 0.05,not run,B9 inf share nan; reps 0,1.0
+Chla,H15:B10,interval score TRC - B10 < 0 (Holm over 4),,,,Holm 0.05,not run,B10 inf share nan; reps 0,1.0
+Chla,H19,lowest-tercile (true) coverage TRC - B2 > 0,0.04492308353250332,-0.09735139127060624,0.14185326156198236,CI lower > 0,not supported,,

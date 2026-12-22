@@ -1,0 +1,18 @@
+target,hyp,what,est,lo,hi,rule,verdict,note,p_one_sided
+Chla,H11,"Delta_AC(B2, f0) > 0 (clean base, A2-0.10)",0.07612065242763776,-0.0386180555555556,0.20297445436507916,CI lower > 0,not supported,,
+Chla,H11_fstar,"Delta_AC(B2, f*) (descriptive)",0.02313279061624644,-0.039999999999999925,0.10166666666666657,descriptive,descriptive,,
+Chla,H12,Delta_AC(f0) - Delta_AC(3-band f0) > 0,0.05666547035480866,-0.06572420634920625,0.23209672619047586,CI lower > 0,not supported,,
+Chla,H12_fstar,Delta_AC(fstar) - Delta_AC(3-band f0) > 0 (descriptive),0.0036776085434173213,-0.1183459821428571,0.13444791666666658,descriptive,descriptive,,
+Chla,H13,TRC coverage CI lower >= 0.85 and point <= 0.95,0.8870091911764705,0.7991085434173669,0.9600277777777777,lo>=0.85 & est<=0.95,not supported,inf share 0.000,
+Chla,H14,interval score TRC - B2 < 0,-0.018262529907667146,-0.1831887327053866,0.14438048998206163,CI upper < 0 (and inf share <= 0.5),not supported,,
+Chla,H14b,interval score TRC(f*) - B2(f0) < 0 (secondary),-0.6220876218022212,-1.3582040488137308,-0.05390829165232914,CI upper < 0,supported,,
+Chla,H13&H14,method claim (intersection-union),,,,H13 and H14,not supported,,
+Chla,H15:B7,interval score TRC - B7 < 0 (Holm over 4),-0.39506785218482426,-0.9570911846810737,0.022890735286284287,Holm 0.05,not supported,B7 inf share 0.000; reps 20,0.03298350824587706
+Chla,H15:B8,interval score TRC - B8 < 0 (Holm over 4),-0.36597772983599275,-1.1850001852433325,0.22269427627783986,Holm 0.05,not supported,B8 inf share 0.313; reps 20,0.13493253373313344
+Chla,H15:B9,interval score TRC - B9 < 0 (Holm over 4),-0.05715680812364039,-0.6379430072756634,0.31298182118707163,Holm 0.05,not supported,B9 inf share 0.000; reps 5,0.45027486256871563
+Chla,H15:B10,interval score TRC - B10 < 0 (Holm over 4),0.09012052743979124,-0.29325534828835054,0.4340515867367306,Holm 0.05,not supported,B10 inf share 0.000; reps 5,0.672663668165917
+Chla,H16:m10,interval score TRC_m - B4_m < 0 (m=10),-0.23951813740574796,-0.4958301600421503,-0.047813061053755546,CI upper < 0,supported,B4_m inf share 0.000,
+Chla,H16:m20,interval score TRC_m - B4_m < 0 (m=20),-0.1255884049703245,-0.3201375248349561,0.06607873311337159,CI upper < 0,not supported,B4_m inf share 0.000,
+Chla,H16:m40,interval score TRC_m - B4_m < 0 (m=40),-0.08085112223482652,-0.27697524771670384,0.09125056275706606,CI upper < 0 (descriptive),descriptive,B4_m inf share 0.000,
+Chla,H16:mall,interval score TRC_m - B4_m < 0 (m=all),-0.09647926693053348,-0.40588846458265826,0.11895412001009216,CI upper < 0 (descriptive),descriptive,B4_m inf share 0.000,
+Chla,H19,lowest-tercile (true) coverage TRC - B2 > 0,0.008850574712643671,-0.0714285714285714,0.08977272727272702,CI lower > 0,not supported,,

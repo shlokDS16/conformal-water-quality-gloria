@@ -1,0 +1,10 @@
+code_hash_sha256 254314141a9c75c5e414dc86d84229e3179404ae896b2d75f4f7813184643c53
+files (sorted, concatenated bytes): src/relaunch/r4a2\__init__.py, src/relaunch/r4a2\analyze.py, src/relaunch/r4a2\mdn_run.py, src/relaunch/r4a2\qmodel.py, src/relaunch/r4a2\run.py, src/relaunch/r4a2\tune.py
+src/relaunch/r4a2\__init__.py: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+src/relaunch/r4a2\analyze.py: cb57c1e091c36acad67521f04332ece1bca53719a1599adba2d0175fed3f36a4
+src/relaunch/r4a2\mdn_run.py: 00591c702287ef34b3f68a93f8028380750698fde59fd09edbd83623a5493a2d
+src/relaunch/r4a2\qmodel.py: dd672a869004d25855697e6a58e6549c68eec01f2350c02723c300299ddb5e5d
+src/relaunch/r4a2\run.py: 00db25404db782be94093b123b2e5e93efe31178568b22637d106ca367c5666a
+src/relaunch/r4a2\tune.py: ded3429f85bcc12b5d373b886054f148f55b4a540a4517779096cc77c7afbbd1
+tuned_params.json sha256 07e77fc4852847df1254fe2bc4c9a80a907f33f56b420e897b5700da1fa89149
+note: recomputed after A2-0 items 10-12 (H11/H12 on f0, H14b, cov_fin).

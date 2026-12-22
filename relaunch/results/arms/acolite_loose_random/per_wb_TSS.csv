@@ -1,0 +1,226 @@
+wb,n_samples,n_rows,cov,target,method
+wb2:baltic sea,11,20,0.95,TSS,B2
+wb2:bronkhorstspruit,13,20,1.0,TSS,B2
+wb2:burrinjuck dam,22,60,1.0,TSS,B2
+wb2:cannon,13,20,1.0,TSS,B2
+wb2:como,15,20,1.0,TSS,B2
+wb2:elysian,13,20,0.95,TSS,B2
+wb2:english channel,26,140,0.54285717,TSS,B2
+wb2:fox river,8,20,1.0,TSS,B2
+wb2:francis,12,20,1.0,TSS,B2
+wb2:garda,46,200,1.0,TSS,B2
+wb2:guiana,21,160,0.725,TSS,B2
+wb2:hauroko,14,20,0.0,TSS,B2
+wb2:hawke bay,18,40,1.0,TSS,B2
+wb2:high rock lake,34,200,1.0,TSS,B2
+wb2:ibitinga reservoir,27,140,0.7214286,TSS,B2
+wb2:iseo,42,100,1.0,TSS,B2
+wb2:lac vieux desert,10,60,1.0,TSS,B2
+wb2:lake benmore,17,40,1.0,TSS,B2
+wb2:lake bonney,13,40,1.0,TSS,B2
+wb2:lake constance,51,400,1.0,TSS,B2
+wb2:lake elistvere,9,20,1.0,TSS,B2
+wb2:lake erie,20,120,1.0,TSS,B2
+wb2:lake hino,5,20,1.0,TSS,B2
+wb2:lake holstre,9,20,1.0,TSS,B2
+wb2:lake hume,17,40,0.95,TSS,B2
+wb2:lake jindabyne,19,80,0.8875,TSS,B2
+wb2:lake joemoisa,9,40,0.975,TSS,B2
+wb2:lake kaariku,10,20,1.0,TSS,B2
+wb2:lake karaka,15,20,1.0,TSS,B2
+wb2:lake kasumigaura,18,40,1.0,TSS,B2
+wb2:lake kooraste linajarv,8,20,1.0,TSS,B2
+wb2:lake koorkula valgjarv,11,40,0.925,TSS,B2
+wb2:lake kummerow,21,60,1.0,TSS,B2
+wb2:lake kuremaa,8,20,1.0,TSS,B2
+wb2:lake loch katrine,11,20,0.55,TSS,B2
+wb2:lake mendota,13,60,1.0,TSS,B2
+wb2:lake michigan,11,60,1.0,TSS,B2
+wb2:lake mokeno,11,20,1.0,TSS,B2
+wb2:lake nohipalu valgjarv,9,20,1.0,TSS,B2
+wb2:lake nouni,10,20,1.0,TSS,B2
+wb2:lake ohakuri,13,20,1.0,TSS,B2
+wb2:lake okareka,19,40,1.0,TSS,B2
+wb2:lake okataina,17,40,0.85,TSS,B2
+wb2:lake pamamaroo,18,60,1.0,TSS,B2
+wb2:lake pangodi,10,20,1.0,TSS,B2
+wb2:lake peipsi,9,80,1.0,TSS,B2
+wb2:lake poygan,10,40,1.0,TSS,B2
+wb2:lake pukaki,15,20,0.95,TSS,B2
+wb2:lake rotoehu,18,40,1.0,TSS,B2
+wb2:lake rotoiti,13,20,1.0,TSS,B2
+wb2:lake rotoma,15,20,1.0,TSS,B2
+wb2:lake rotorua,11,20,1.0,TSS,B2
+wb2:lake ruataniwha,15,20,1.0,TSS,B2
+wb2:lake ruusmae,7,20,1.0,TSS,B2
+wb2:lake sheppard,17,40,0.825,TSS,B2
+wb2:lake tekapo,12,20,0.85,TSS,B2
+wb2:lake tutira,19,40,1.0,TSS,B2
+wb2:lake vanern,13,20,0.35,TSS,B2
+wb2:lake verevi,26,40,1.0,TSS,B2
+wb2:lake viljandi,9,20,1.0,TSS,B2
+wb2:lake vortsjarv,11,40,0.975,TSS,B2
+wb2:lake whangape,16,20,1.0,TSS,B2
+wb2:lake winnebago,12,60,1.0,TSS,B2
+wb2:lake winneconne,10,20,1.0,TSS,B2
+wb2:mamiraua,13,20,1.0,TSS,B2
+wb2:mantova,29,100,1.0,TSS,B2
+wb2:metonga lake,11,20,0.35,TSS,B2
+wb2:monowai,17,40,0.475,TSS,B2
+wb2:parnu bay,14,60,1.0,TSS,B2
+wb2:pine lake,12,40,1.0,TSS,B2
+wb2:roodeplaat,19,80,1.0,TSS,B2
+wb2:sakatah,16,20,1.0,TSS,B2
+wb2:te anau,19,60,0.33333334,TSS,B2
+wb2:trasimeno,7,100,1.0,TSS,B2
+wb2:vaal,17,40,0.7,TSS,B2
+wb2:baltic sea,11,20,0.9,TSS,TRC
+wb2:bronkhorstspruit,13,20,1.0,TSS,TRC
+wb2:burrinjuck dam,22,60,1.0,TSS,TRC
+wb2:cannon,13,20,1.0,TSS,TRC
+wb2:como,15,20,1.0,TSS,TRC
+wb2:elysian,13,20,1.0,TSS,TRC
+wb2:english channel,26,140,0.53571427,TSS,TRC
+wb2:fox river,8,20,1.0,TSS,TRC
+wb2:francis,12,20,1.0,TSS,TRC
+wb2:garda,46,200,1.0,TSS,TRC
+wb2:guiana,21,160,0.75,TSS,TRC
+wb2:hauroko,14,20,0.05,TSS,TRC
+wb2:hawke bay,18,40,1.0,TSS,TRC
+wb2:high rock lake,34,200,1.0,TSS,TRC
+wb2:ibitinga reservoir,27,140,0.76428574,TSS,TRC
+wb2:iseo,42,100,1.0,TSS,TRC
+wb2:lac vieux desert,10,60,1.0,TSS,TRC
+wb2:lake benmore,17,40,1.0,TSS,TRC
+wb2:lake bonney,13,40,1.0,TSS,TRC
+wb2:lake constance,51,400,1.0,TSS,TRC
+wb2:lake elistvere,9,20,1.0,TSS,TRC
+wb2:lake erie,20,120,1.0,TSS,TRC
+wb2:lake hino,5,20,1.0,TSS,TRC
+wb2:lake holstre,9,20,1.0,TSS,TRC
+wb2:lake hume,17,40,0.925,TSS,TRC
+wb2:lake jindabyne,19,80,0.9125,TSS,TRC
+wb2:lake joemoisa,9,40,0.95,TSS,TRC
+wb2:lake kaariku,10,20,1.0,TSS,TRC
+wb2:lake karaka,15,20,1.0,TSS,TRC
+wb2:lake kasumigaura,18,40,1.0,TSS,TRC
+wb2:lake kooraste linajarv,8,20,1.0,TSS,TRC
+wb2:lake koorkula valgjarv,11,40,1.0,TSS,TRC
+wb2:lake kummerow,21,60,1.0,TSS,TRC
+wb2:lake kuremaa,8,20,1.0,TSS,TRC
+wb2:lake loch katrine,11,20,0.6,TSS,TRC
+wb2:lake mendota,13,60,1.0,TSS,TRC
+wb2:lake michigan,11,60,1.0,TSS,TRC
+wb2:lake mokeno,11,20,1.0,TSS,TRC
+wb2:lake nohipalu valgjarv,9,20,1.0,TSS,TRC
+wb2:lake nouni,10,20,1.0,TSS,TRC
+wb2:lake ohakuri,13,20,1.0,TSS,TRC
+wb2:lake okareka,19,40,1.0,TSS,TRC
+wb2:lake okataina,17,40,0.825,TSS,TRC
+wb2:lake pamamaroo,18,60,1.0,TSS,TRC
+wb2:lake pangodi,10,20,1.0,TSS,TRC
+wb2:lake peipsi,9,80,1.0,TSS,TRC
+wb2:lake poygan,10,40,1.0,TSS,TRC
+wb2:lake pukaki,15,20,0.95,TSS,TRC
+wb2:lake rotoehu,18,40,1.0,TSS,TRC
+wb2:lake rotoiti,13,20,1.0,TSS,TRC
+wb2:lake rotoma,15,20,1.0,TSS,TRC
+wb2:lake rotorua,11,20,1.0,TSS,TRC
+wb2:lake ruataniwha,15,20,1.0,TSS,TRC
+wb2:lake ruusmae,7,20,1.0,TSS,TRC
+wb2:lake sheppard,17,40,0.9,TSS,TRC
+wb2:lake tekapo,12,20,0.95,TSS,TRC
+wb2:lake tutira,19,40,1.0,TSS,TRC
+wb2:lake vanern,13,20,0.65,TSS,TRC
+wb2:lake verevi,26,40,1.0,TSS,TRC
+wb2:lake viljandi,9,20,1.0,TSS,TRC
+wb2:lake vortsjarv,11,40,0.95,TSS,TRC
+wb2:lake whangape,16,20,1.0,TSS,TRC
+wb2:lake winnebago,12,60,1.0,TSS,TRC
+wb2:lake winneconne,10,20,1.0,TSS,TRC
+wb2:mamiraua,13,20,1.0,TSS,TRC
+wb2:mantova,29,100,1.0,TSS,TRC
+wb2:metonga lake,11,20,0.35,TSS,TRC
+wb2:monowai,17,40,0.575,TSS,TRC
+wb2:parnu bay,14,60,1.0,TSS,TRC
+wb2:pine lake,12,40,1.0,TSS,TRC
+wb2:roodeplaat,19,80,1.0,TSS,TRC
+wb2:sakatah,16,20,1.0,TSS,TRC
+wb2:te anau,19,60,0.35,TSS,TRC
+wb2:trasimeno,7,100,1.0,TSS,TRC
+wb2:vaal,17,40,0.725,TSS,TRC
+wb2:baltic sea,11,20,1.0,TSS,B8
+wb2:bronkhorstspruit,13,20,1.0,TSS,B8
+wb2:burrinjuck dam,22,60,1.0,TSS,B8
+wb2:cannon,13,20,1.0,TSS,B8
+wb2:como,15,20,1.0,TSS,B8
+wb2:elysian,13,20,1.0,TSS,B8
+wb2:english channel,26,140,0.78571427,TSS,B8
+wb2:fox river,8,20,1.0,TSS,B8
+wb2:francis,12,20,1.0,TSS,B8
+wb2:garda,46,200,1.0,TSS,B8
+wb2:guiana,21,160,0.9375,TSS,B8
+wb2:hauroko,14,20,1.0,TSS,B8
+wb2:hawke bay,18,40,1.0,TSS,B8
+wb2:high rock lake,34,200,1.0,TSS,B8
+wb2:ibitinga reservoir,27,140,0.8428571,TSS,B8
+wb2:iseo,42,100,1.0,TSS,B8
+wb2:lac vieux desert,10,60,1.0,TSS,B8
+wb2:lake benmore,17,40,1.0,TSS,B8
+wb2:lake bonney,13,40,1.0,TSS,B8
+wb2:lake constance,51,400,0.9875,TSS,B8
+wb2:lake elistvere,9,20,1.0,TSS,B8
+wb2:lake erie,20,120,1.0,TSS,B8
+wb2:lake hino,5,20,1.0,TSS,B8
+wb2:lake holstre,9,20,1.0,TSS,B8
+wb2:lake hume,17,40,1.0,TSS,B8
+wb2:lake jindabyne,19,80,0.8625,TSS,B8
+wb2:lake joemoisa,9,40,0.975,TSS,B8
+wb2:lake kaariku,10,20,1.0,TSS,B8
+wb2:lake karaka,15,20,1.0,TSS,B8
+wb2:lake kasumigaura,18,40,1.0,TSS,B8
+wb2:lake kooraste linajarv,8,20,1.0,TSS,B8
+wb2:lake koorkula valgjarv,11,40,1.0,TSS,B8
+wb2:lake kummerow,21,60,1.0,TSS,B8
+wb2:lake kuremaa,8,20,1.0,TSS,B8
+wb2:lake loch katrine,11,20,0.8,TSS,B8
+wb2:lake mendota,13,60,1.0,TSS,B8
+wb2:lake michigan,11,60,1.0,TSS,B8
+wb2:lake mokeno,11,20,1.0,TSS,B8
+wb2:lake nohipalu valgjarv,9,20,1.0,TSS,B8
+wb2:lake nouni,10,20,1.0,TSS,B8
+wb2:lake ohakuri,13,20,1.0,TSS,B8
+wb2:lake okareka,19,40,1.0,TSS,B8
+wb2:lake okataina,17,40,0.975,TSS,B8
+wb2:lake pamamaroo,18,60,1.0,TSS,B8
+wb2:lake pangodi,10,20,1.0,TSS,B8
+wb2:lake peipsi,9,80,1.0,TSS,B8
+wb2:lake poygan,10,40,1.0,TSS,B8
+wb2:lake pukaki,15,20,0.95,TSS,B8
+wb2:lake rotoehu,18,40,1.0,TSS,B8
+wb2:lake rotoiti,13,20,1.0,TSS,B8
+wb2:lake rotoma,15,20,1.0,TSS,B8
+wb2:lake rotorua,11,20,1.0,TSS,B8
+wb2:lake ruataniwha,15,20,1.0,TSS,B8
+wb2:lake ruusmae,7,20,1.0,TSS,B8
+wb2:lake sheppard,17,40,1.0,TSS,B8
+wb2:lake tekapo,12,20,0.85,TSS,B8
+wb2:lake tutira,19,40,1.0,TSS,B8
+wb2:lake vanern,13,20,0.55,TSS,B8
+wb2:lake verevi,26,40,1.0,TSS,B8
+wb2:lake viljandi,9,20,1.0,TSS,B8
+wb2:lake vortsjarv,11,40,0.975,TSS,B8
+wb2:lake whangape,16,20,1.0,TSS,B8
+wb2:lake winnebago,12,60,1.0,TSS,B8
+wb2:lake winneconne,10,20,1.0,TSS,B8
+wb2:mamiraua,13,20,1.0,TSS,B8
+wb2:mantova,29,100,1.0,TSS,B8
+wb2:metonga lake,11,20,1.0,TSS,B8
+wb2:monowai,17,40,0.95,TSS,B8
+wb2:parnu bay,14,60,1.0,TSS,B8
+wb2:pine lake,12,40,1.0,TSS,B8
+wb2:roodeplaat,19,80,1.0,TSS,B8
+wb2:sakatah,16,20,1.0,TSS,B8
+wb2:te anau,19,60,0.46666667,TSS,B8
+wb2:trasimeno,7,100,1.0,TSS,B8
+wb2:vaal,17,40,0.875,TSS,B8

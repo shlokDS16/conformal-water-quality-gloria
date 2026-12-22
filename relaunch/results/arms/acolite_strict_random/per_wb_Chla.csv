@@ -1,0 +1,97 @@
+wb,n_samples,n_rows,cov,target,method
+wb2:bronkhorstspruit,12,20,1.0,Chla,B2
+wb2:burrinjuck dam,11,40,0.95,Chla,B2
+wb2:cannon,10,20,1.0,Chla,B2
+wb2:como,13,20,1.0,Chla,B2
+wb2:francis,10,20,1.0,Chla,B2
+wb2:garda,39,180,0.82222223,Chla,B2
+wb2:guiana,8,40,1.0,Chla,B2
+wb2:hawke bay,11,40,0.85,Chla,B2
+wb2:high rock lake,35,200,0.99,Chla,B2
+wb2:ibitinga reservoir,13,80,1.0,Chla,B2
+wb2:iseo,29,100,1.0,Chla,B2
+wb2:lake bonney,7,20,1.0,Chla,B2
+wb2:lake hume,8,20,1.0,Chla,B2
+wb2:lake jindabyne,10,40,1.0,Chla,B2
+wb2:lake kasumigaura,9,40,1.0,Chla,B2
+wb2:lake loch katrine,10,20,1.0,Chla,B2
+wb2:lake ohakuri,7,40,1.0,Chla,B2
+wb2:lake okareka,10,40,1.0,Chla,B2
+wb2:lake ototoa,6,20,1.0,Chla,B2
+wb2:lake pamamaroo,10,40,0.75,Chla,B2
+wb2:lake rotoehu,11,60,0.95,Chla,B2
+wb2:lake rotoiti,9,20,1.0,Chla,B2
+wb2:lake rotoma,9,40,0.975,Chla,B2
+wb2:lake whangape,5,20,0.6,Chla,B2
+wb2:liangzi lake,29,340,0.9970588,Chla,B2
+wb2:mamiraua,9,20,1.0,Chla,B2
+wb2:mantova,31,100,0.97,Chla,B2
+wb2:monowai,11,40,0.0,Chla,B2
+wb2:poyang lake,19,160,1.0,Chla,B2
+wb2:roodeplaat,19,80,1.0,Chla,B2
+wb2:sakatah,9,20,1.0,Chla,B2
+wb2:trasimeno,5,100,0.25,Chla,B2
+wb2:bronkhorstspruit,12,20,0.95,Chla,TRC
+wb2:burrinjuck dam,11,40,1.0,Chla,TRC
+wb2:cannon,10,20,1.0,Chla,TRC
+wb2:como,13,20,1.0,Chla,TRC
+wb2:francis,10,20,1.0,Chla,TRC
+wb2:garda,39,180,0.81666666,Chla,TRC
+wb2:guiana,8,40,1.0,Chla,TRC
+wb2:hawke bay,11,40,0.85,Chla,TRC
+wb2:high rock lake,35,200,0.99,Chla,TRC
+wb2:ibitinga reservoir,13,80,0.9875,Chla,TRC
+wb2:iseo,29,100,1.0,Chla,TRC
+wb2:lake bonney,7,20,1.0,Chla,TRC
+wb2:lake hume,8,20,1.0,Chla,TRC
+wb2:lake jindabyne,10,40,1.0,Chla,TRC
+wb2:lake kasumigaura,9,40,1.0,Chla,TRC
+wb2:lake loch katrine,10,20,1.0,Chla,TRC
+wb2:lake ohakuri,7,40,0.975,Chla,TRC
+wb2:lake okareka,10,40,1.0,Chla,TRC
+wb2:lake ototoa,6,20,1.0,Chla,TRC
+wb2:lake pamamaroo,10,40,0.725,Chla,TRC
+wb2:lake rotoehu,11,60,0.93333334,Chla,TRC
+wb2:lake rotoiti,9,20,1.0,Chla,TRC
+wb2:lake rotoma,9,40,0.95,Chla,TRC
+wb2:lake whangape,5,20,0.75,Chla,TRC
+wb2:liangzi lake,29,340,0.9970588,Chla,TRC
+wb2:mamiraua,9,20,1.0,Chla,TRC
+wb2:mantova,31,100,0.97,Chla,TRC
+wb2:monowai,11,40,0.025,Chla,TRC
+wb2:poyang lake,19,160,0.99375,Chla,TRC
+wb2:roodeplaat,19,80,1.0,Chla,TRC
+wb2:sakatah,9,20,1.0,Chla,TRC
+wb2:trasimeno,5,100,0.26,Chla,TRC
+wb2:bronkhorstspruit,12,20,0.85,Chla,B8
+wb2:burrinjuck dam,11,40,0.9,Chla,B8
+wb2:cannon,10,20,1.0,Chla,B8
+wb2:como,13,20,1.0,Chla,B8
+wb2:francis,10,20,1.0,Chla,B8
+wb2:garda,39,180,0.96666664,Chla,B8
+wb2:guiana,8,40,1.0,Chla,B8
+wb2:hawke bay,11,40,1.0,Chla,B8
+wb2:high rock lake,35,200,0.97,Chla,B8
+wb2:ibitinga reservoir,13,80,0.975,Chla,B8
+wb2:iseo,29,100,1.0,Chla,B8
+wb2:lake bonney,7,20,1.0,Chla,B8
+wb2:lake hume,8,20,1.0,Chla,B8
+wb2:lake jindabyne,10,40,0.925,Chla,B8
+wb2:lake kasumigaura,9,40,1.0,Chla,B8
+wb2:lake loch katrine,10,20,1.0,Chla,B8
+wb2:lake ohakuri,7,40,1.0,Chla,B8
+wb2:lake okareka,10,40,1.0,Chla,B8
+wb2:lake ototoa,6,20,1.0,Chla,B8
+wb2:lake pamamaroo,10,40,0.975,Chla,B8
+wb2:lake rotoehu,11,60,0.9166667,Chla,B8
+wb2:lake rotoiti,9,20,1.0,Chla,B8
+wb2:lake rotoma,9,40,1.0,Chla,B8
+wb2:lake whangape,5,20,1.0,Chla,B8
+wb2:liangzi lake,29,340,1.0,Chla,B8
+wb2:mamiraua,9,20,1.0,Chla,B8
+wb2:mantova,31,100,0.92,Chla,B8
+wb2:monowai,11,40,0.85,Chla,B8
+wb2:poyang lake,19,160,1.0,Chla,B8
+wb2:roodeplaat,19,80,1.0,Chla,B8
+wb2:sakatah,9,20,1.0,Chla,B8
+wb2:trasimeno,5,100,0.59,Chla,B8

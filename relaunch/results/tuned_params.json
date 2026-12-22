@@ -1,0 +1,94 @@
+{
+ "Chla_b16": {
+  "target": "Chla",
+  "bands": "b16",
+  "trials": 50,
+  "n_rows": 2728,
+  "n_wb": 180,
+  "n_pair_wb_excluded": 109,
+  "cv": "GroupKFold(5) over wb_group",
+  "cv_mae_best": 0.2212574447666988,
+  "cv_mae_default_params": 0.23564962398462347,
+  "cv_mae_constant": 0.6734814873539807,
+  "params": {
+   "n_estimators": 1050,
+   "learning_rate": 0.010673934065837049,
+   "num_leaves": 22,
+   "min_child_samples": 5,
+   "subsample": 0.80092840736504,
+   "colsample_bytree": 0.6492401529816041,
+   "reg_lambda": 0.2317311015714846,
+   "subsample_freq": 1
+  },
+  "seconds": 70
+ },
+ "TSS_b16": {
+  "target": "TSS",
+  "bands": "b16",
+  "trials": 50,
+  "n_rows": 2351,
+  "n_wb": 208,
+  "n_pair_wb_excluded": 109,
+  "cv": "GroupKFold(5) over wb_group",
+  "cv_mae_best": 0.3212267095344948,
+  "cv_mae_default_params": 0.3659851696056045,
+  "cv_mae_constant": 0.49847691220409274,
+  "params": {
+   "n_estimators": 200,
+   "learning_rate": 0.016544169134532043,
+   "num_leaves": 28,
+   "min_child_samples": 98,
+   "subsample": 0.5006971298274182,
+   "colsample_bytree": 0.8750085587571899,
+   "reg_lambda": 4.031505767637686,
+   "subsample_freq": 1
+  },
+  "seconds": 20
+ },
+ "Chla_b234": {
+  "target": "Chla",
+  "bands": "b234",
+  "trials": 30,
+  "n_rows": 2748,
+  "n_wb": 183,
+  "n_pair_wb_excluded": 109,
+  "cv": "GroupKFold(5) over wb_group",
+  "cv_mae_best": 0.3365249602715886,
+  "cv_mae_default_params": 0.3493463387060119,
+  "cv_mae_constant": 0.6703877315178112,
+  "params": {
+   "n_estimators": 100,
+   "learning_rate": 0.04797292245105423,
+   "num_leaves": 25,
+   "min_child_samples": 62,
+   "subsample": 0.7211847181046845,
+   "colsample_bytree": 0.783091222299247,
+   "reg_lambda": 0.8964269385844786,
+   "subsample_freq": 1
+  },
+  "seconds": 14
+ },
+ "TSS_b234": {
+  "target": "TSS",
+  "bands": "b234",
+  "trials": 30,
+  "n_rows": 2434,
+  "n_wb": 212,
+  "n_pair_wb_excluded": 109,
+  "cv": "GroupKFold(5) over wb_group",
+  "cv_mae_best": 0.3466918735641471,
+  "cv_mae_default_params": 0.37805119945033894,
+  "cv_mae_constant": 0.5157056790466611,
+  "params": {
+   "n_estimators": 200,
+   "learning_rate": 0.015403113800180761,
+   "num_leaves": 28,
+   "min_child_samples": 98,
+   "subsample": 0.5012964558142159,
+   "colsample_bytree": 0.7904921563514364,
+   "reg_lambda": 0.05934717394865116,
+   "subsample_freq": 1
+  },
+  "seconds": 16
+ }
+}

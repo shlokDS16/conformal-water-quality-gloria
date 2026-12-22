@@ -1,12 +1,43 @@
-# Group-aware conformal calibration for water-quality retrieval: marginal validity under random water-body assignment and the conditional coverage gap
+# Atmospheric correction residuals in model training versus conformal calibration for Sentinel-2 water-quality prediction intervals
 
-Code and derived data for the manuscript submitted to the ISPRS Journal of Photogrammetry and Remote Sensing.
+Code and derived data for the manuscript submitted to Remote Sensing of Environment.
 
-**Authors**: Shlok Kumar Goenka (<shlok.goenka2023@vitstudent.ac.in>) and R. Manjula (<rmanjula@vit.ac.in>, corresponding author),
-School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, 632014, Tamil Nadu, India.
-Version v1.2.0, 2026-11-27.
+**Authors**: Shlok Kumar Goenka (<shlok.goenka2023@vitstudent.ac.in>) and Ganesh Khekare
+(<ganesh.khekare@vit.ac.in>, corresponding author), School of Computer Science and Engineering,
+Vellore Institute of Technology, Vellore, India.
+Version v2.0.0, 2026-12-22.
 
-## What the paper does
+## What this release holds
+
+This release accompanies the Sentinel-2 study. It asks whether the atmospheric-correction residuals of
+Sentinel-2 reflectance are better used in model training or in conformal calibration of prediction
+intervals for chlorophyll-a and total suspended solids. The test uses GLORIA in situ reflectance
+matched to Sentinel-2 MSI scenes processed with ACOLITE (78 confirmatory scenes, 332 match-up pairs),
+a preregistered protocol, and a three-band replicate on the AquaCorr-Global match-up record.
+
+Everything of the Sentinel-2 study is in the folder `relaunch/`; its `README.md` lists the content,
+the commands to reproduce the analysis and the mapping of manuscript numbers to ledger keys.
+
+| Path | Contents |
+|---|---|
+| `relaunch/preregistration/` | internal preregistration file, tuned parameters, code digest, exploratory grids E1 to E4, SHA-256 sums |
+| `relaunch/scripts/` | ACOLITE extraction, pairing, confirmatory run, exploratory analyses, figure and table scripts |
+| `relaunch/results/` | results ledger, per-arm result files, exploratory results, pixel table, pair table, list of the 78 scenes |
+| `src/relaunch/` | analysis modules imported by the scripts (the digest in `relaunch/preregistration/code_hash.txt` covers `src/relaunch/r4a2`) |
+
+Licences: code MIT (`LICENSE`); derived tables CC BY 4.0, because they carry GLORIA sample identifiers
+and values (GLORIA: CC BY 4.0, https://doi.org/10.1594/PANGAEA.948492). The raw GLORIA files, the
+Sentinel-2 products and the AquaCorr-Global record (https://doi.org/10.5281/zenodo.21927415, CC BY 4.0)
+are cited and not redistributed.
+
+## Earlier analysis (v1.0.0 to v1.2.0)
+
+Releases v1.0.0 to v1.2.0 accompanied an earlier analysis of the same GLORIA data set by S. K. Goenka
+and R. Manjula (group-aware conformal calibration for water-quality retrieval, with a first Sentinel-2
+match-up test). Their code and derived data are unchanged in `src/`, `data/`, `tables/` and `figures/`.
+The material below describes that earlier analysis.
+
+### What the earlier paper does
 
 The study asks whether split conformal prediction still delivers its promised coverage when a
 water-quality retrieval model is applied to water bodies it never saw in training. Four targets
@@ -19,10 +50,10 @@ finding is in the title: marginal validity holds under random assignment of wate
 roles, and a coverage gap remains for the individual water body.
 
 Result tables and figures are reproduced exactly by the commands in "Reproduction" below. Every
-number quoted in the manuscript has a key in `tables/summary.csv` (see the Zenodo record, and the
-note below).
+number quoted in the earlier manuscript has a key in `tables/summary.csv` (rebuilt locally, see
+"Heavy files" below).
 
-## Repository layout
+### Repository layout
 
 | Path | Contents |
 |---|---|
@@ -43,7 +74,7 @@ note below).
 | `tables/` | result ledgers (CSV) and the LaTeX table bodies used in the manuscript |
 | `figures/` | every figure as 300 dpi PNG and vector PDF |
 
-## Data provenance and licences
+### Data provenance and licences
 
 **GLORIA (raw, not redistributed).** All measurements come from the GLORIA dataset:
 
@@ -70,18 +101,17 @@ the same derived data and carry the same terms.
 
 **Code** (`src/`, `scripts/`, `tests/`) is released under the **MIT** licence, see `LICENSE`.
 
-## Heavy files: the Zenodo record
+### Heavy files
 
-The full experiment output (`results/core_v2`, `results/cvplus_v3`, `results/budget_v2`,
-`results/sens_v2`, `results/noise_v2`) is about 1.55 GB across 9,926 files, so it is not in this
-repository. It is deposited on Zenodo together with a copy of this code and the derived data:
+The full experiment output of the earlier analysis (`results/core_v2`, `results/cvplus_v3`,
+`results/budget_v2`, `results/sens_v2`, `results/noise_v2`) is about 1.55 GB across 9,926 files, so it
+is not in this repository. It is regenerated by the commands in "Reproduction" below.
 
-> Zenodo DOI: **[10.5281/zenodo.22791748](https://doi.org/10.5281/zenodo.22791748)**
-> (concept DOI; it resolves to the latest version of the public record).
+`tables/summary.csv` (the per-cell result ledger, 212,838 rows, 50.22 MiB) is not in this repository
+because it is above the 50 MiB per-file threshold above which GitHub warns. Rebuild it locally with
+`python -m src.make_summary` once `results/` is in place.
 
-`tables/summary.csv` (the per-cell result ledger, 212,838 rows, 50.22 MiB) is **not** in this repository: it is above the 50 MiB per-file threshold above which GitHub warns, so it lives in the Zenodo record together with the raw result files. Rebuild it locally with `python -m src.make_summary` once `results/` is in place, or download it from Zenodo.
-
-## Environment
+### Environment
 
 ```
 python -m venv .venv
@@ -94,12 +124,12 @@ matching CPU wheel instead if no NVIDIA GPU is available (only the mixture densi
 the GPU). `environment/requirements_full.lock` is the complete development freeze, for forensic
 comparison; `environment/requirements.lock` is what the code needs.
 
-## Reproduction
+### Reproduction
 
 All commands run from the repository root. Steps 1 and 2 are the expensive ones; steps 3 to 5 take
 minutes and are what regenerate every table and figure in the manuscript.
 
-### 1. Build the derived data from raw GLORIA
+#### 1. Build the derived data from raw GLORIA
 
 ```
 python -m src.data.build_all
@@ -109,7 +139,7 @@ Needs `data/raw/gloria/` and network access for the spectral response files. It 
 the files already shipped in `data/interim/` and `data/processed/`, so this step is only needed to
 rebuild them from scratch.
 
-### 2. Run the experiment matrix
+#### 2. Run the experiment matrix
 
 ```
 scripts\run_core.ps1          # core_v2, budget_v2, sens_v2, noise_v2  (126 jobs)
@@ -120,7 +150,7 @@ Read the header comment of each script for the job matrix and the resume behavio
 into `results/<tag>/`. Equivalent direct calls are `python -m src.run_experiment ...` and
 `python -m src.run_budget ...`.
 
-### 3. Ledger
+#### 3. Ledger
 
 ```
 python -m src.analysis.confirmatory --results results/core_v2 --results results/cvplus_v3 --budget results/budget_v2 --out tables
@@ -131,7 +161,7 @@ The confirmatory call must list **both** result directories, because CV+ lives o
 `results/cvplus_v3`; `--results` is an append argument. `src/make_summary.py` must run **after**
 it, or the `conf.*` keys are missing from the ledger.
 
-### 4. Tables
+#### 4. Tables
 
 ```
 python -m src.make_tables_data        # Table 1 (dataset summary), Table 2 (split protocols)
@@ -148,7 +178,7 @@ python -m src.make_tables_results     # Tables 3 to 7, from tables/summary.csv o
 | Table 6 | `tables/table6_sensitivity.tex` | `src/make_tables_results.py` |
 | Table 7 | `tables/table7_budget_local.tex` | `src/make_tables_results.py` |
 
-### 5. Figures
+#### 5. Figures
 
 Data-only figures (no experiment results needed):
 
@@ -205,7 +235,7 @@ code ever disagree.
 python -m pytest tests -q
 ```
 
-## Hardware and runtime
+### Hardware and runtime
 
 Runs reported in the manuscript were produced on one laptop: Intel Core Ultra 9 275HX (24
 threads), 31.4 GB RAM, NVIDIA RTX 5070 Ti Laptop GPU with 12 GB (driver 595.71), Windows 11,
@@ -218,12 +248,12 @@ parallel CUDA streams of 36 jobs each, about 8.6 minutes per job effective; a si
 roughly 23 minutes per job, since the mixture density network is latency-bound rather than
 memory-bound (it used about 3.5 GB of the 12 GB available). Output: 9,926 files, about 1.55 GB.
 
-## Citing this work
+### Citing this work (earlier analysis)
 
-See `CITATION.cff`. Cite the article when it appears, the Zenodo record for the code and result
-archive, and GLORIA for the underlying measurements.
+See `CITATION.cff`. Cite the article when it appears, this repository (release v2.0.0 for the
+Sentinel-2 analysis) and GLORIA for the underlying measurements.
 
-## Licence
+### Licence
 
 MIT for the code (`LICENSE`); CC BY 4.0 for the derived data described above. The two are
 separate: see "Data provenance and licences".

@@ -1,0 +1,20 @@
+step,rule,scenes,rows,water_bodies,excluded_vs_previous,exclusion_reason
+S0,scenes in the full queue (all passes),212,787.0,,,212 scene ids of the pair table
+S1,queued for ACOLITE: product found on CDSE (all passes),211,,,1.0,1 scene excluded (unit: scenes) (17TLG_2015-08-24) has no CDSE L1C product under the 2015 naming
+S2,confirmatory scenes: queue passes 1+2 (greedy cover of labelled water bodies),78,332.0,,133.0,unit: scenes; pass 3 (127 queued + 6 done) deferred by lead decision; not in the confirmatory set
+S3,passes 1+2 attempted,78,,,0.0,all attempted
+S4,passes 1+2 done (ACOLITE run and extraction ok),78,,,0.0,failed scenes: none
+P0,"pair rows extracted (acolite_input.csv, one row per GLORIA_ID, scenes of passes 1+2)",78,332.0,,0.0,rows queued minus rows extracted (0 means every queued pair was extracted)
+P1,n_valid >= 5 of 9 water pixels,71,287.0,87.0,45.0,fewer than 5 of the 3x3 pixels are water (rhos_1610 <= 0.0215) or the window is outside the subscene
+P2,and time lag <= 24 h,71,286.0,87.0,1.0,satellite overpass more than 24 h from the in situ sample
+P3,"loose-valid (n_valid >= 5 and lag <= 24 h), before the positivity rule",71,286.0,87.0,0.0,equal to P2 by definition
+P4,"strict-valid (lag <= 3 h and 9/9 valid pixels; CV(B3) not available, deviation D-A1)",43,158.0,50.0,128.0,"lag between 3 and 24 h, or fewer than 9 valid pixels"
+A0,rows entering the analysis table (load_pairs: all 12 in situ and satellite bands > 0),68,280.0,85.0,52.0,non-positive band or missing satellite value (52 rows dropped; NaN satellite rows from n_valid=0 windows included)
+A1,loose protocol rows after the positivity rule,68,278.0,84.0,8.0,non-positive band after the protocol filter
+A1-Chla,loose: rows with a Chla label (primary mask),52,184.0,60.0,94.0,no Chla value in GLORIA for that sample
+A1-TSS,loose: rows with a TSS label (primary mask),59,195.0,76.0,83.0,no TSS value in GLORIA for that sample
+A2,strict protocol rows after the positivity rule,41,156.0,48.0,2.0,non-positive band after the protocol filter
+A2-Chla,strict: rows with a Chla label (primary mask),32,105.0,34.0,51.0,no Chla value in GLORIA for that sample
+A2-TSS,strict: rows with a TSS label (primary mask),37,116.0,45.0,40.0,no TSS value in GLORIA for that sample
+L-Chla,"loose-valid rows with a Chla label (orchestrator rule, before positivity)",55,192.0,63.0,94.0,no Chla value
+L-TSS,"loose-valid rows with a TSS label (orchestrator rule, before positivity)",61,199.0,78.0,87.0,no TSS value

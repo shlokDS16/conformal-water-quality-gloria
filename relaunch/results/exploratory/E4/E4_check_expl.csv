@@ -1,0 +1,9 @@
+target,variant,vs,rows,max_abs_diff,match
+Chla,f0,E2,1840,0.0,True
+Chla,f0,confirmatory,1840,0.0,True
+Chla,trc,E2,1840,0.0,True
+Chla,trc,confirmatory,1840,0.0,True
+TSS,f0,E2,1950,0.0,True
+TSS,f0,confirmatory,1950,0.0,True
+TSS,trc,E2,1950,0.0,True
+TSS,trc,confirmatory,1950,0.0,True

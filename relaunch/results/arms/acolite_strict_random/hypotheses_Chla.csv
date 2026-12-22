@@ -1,0 +1,17 @@
+target,hyp,what,est,lo,hi,rule,verdict,note,p_one_sided
+Chla,H11,"Delta_AC(B2, f0) > 0 (clean base, A2-0.10)",0.12452205882352944,-0.015248702422145443,0.27551470588235283,CI lower > 0,not supported,,
+Chla,H11_fstar,"Delta_AC(B2, f*) (descriptive)",0.012814302191464799,-0.07647058823529418,0.09705882352941186,descriptive,descriptive,,
+Chla,H12,Delta_AC(f0) - Delta_AC(3-band f0) > 0,0.07615172049211844,-0.08706266820453677,0.2647058823529411,CI lower > 0,not supported,,
+Chla,H12_fstar,Delta_AC(fstar) - Delta_AC(3-band f0) > 0 (descriptive),-0.03555603613994619,-0.18583693771626303,0.09379253171856988,descriptive,descriptive,,
+Chla,H13,TRC coverage CI lower >= 0.85 and point <= 0.95,0.9168620242214534,0.8058660130718953,0.9934640522875817,lo>=0.85 & est<=0.95,not supported,inf share 0.000,
+Chla,H14,interval score TRC - B2 < 0,-0.0068814651171366535,-0.25451612230599435,0.2194028189192532,CI upper < 0 (and inf share <= 0.5),not supported,,
+Chla,H14b,interval score TRC(f*) - B2(f0) < 0 (secondary),-0.6660850110791978,-1.754506211474801,-0.011210607028520747,CI upper < 0,supported,,
+Chla,H13&H14,method claim (intersection-union),,,,H13 and H14,not supported,,
+Chla,H15:B7,interval score TRC - B7 < 0 (Holm over 4),-0.4561657033080147,-1.2353206276755513,0.14841938698577103,Holm 0.05,not supported,B7 inf share 0.000; reps 20,0.06296851574212893
+Chla,H15:B8,interval score TRC - B8 < 0 (Holm over 4),-0.20319502576412501,-1.0802226579839296,0.5929603274940717,Holm 0.05,not supported,B8 inf share 0.245; reps 20,0.30834582708645675
+Chla,H15:B9,interval score TRC - B9 < 0 (Holm over 4),,,,Holm 0.05,not run,B9 inf share nan; reps 0,1.0
+Chla,H15:B10,interval score TRC - B10 < 0 (Holm over 4),,,,Holm 0.05,not run,B10 inf share nan; reps 0,1.0
+Chla,H16:m10,interval score TRC_m - B4_m < 0 (m=10),-0.22397419412930802,-0.5448227888436027,0.004066892668330513,CI upper < 0,not supported,B4_m inf share 0.000,
+Chla,H16:m20,interval score TRC_m - B4_m < 0 (m=20),-0.08058733139719279,-0.44112293374022565,0.17881515849757748,CI upper < 0,not supported,B4_m inf share 0.000,
+Chla,H16:mall,interval score TRC_m - B4_m < 0 (m=all),-0.13055245007787436,-0.5297811466245315,0.28668200590214765,CI upper < 0 (descriptive),descriptive,B4_m inf share 0.000,
+Chla,H19,lowest-tercile (true) coverage TRC - B2 > 0,-0.0015811965811965757,-0.09999999999999998,0.11111111111111105,CI lower > 0,not supported,,
