@@ -1,0 +1,64 @@
+wb,n_samples,n_rows,cov,target,method
+wb2:bronkhorstspruit,18,20,0.85,Chla,B2
+wb2:burrinjuck dam,15,100,1.0,Chla,B2
+wb2:como,8,60,0.33333334,Chla,B2
+wb2:garda,70,340,0.9352941,Chla,B2
+wb2:guiana,8,20,1.0,Chla,B2
+wb2:high rock lake,96,1240,0.8862903,Chla,B2
+wb2:hou lake,45,180,0.6722222,Chla,B2
+wb2:lake erie,64,660,0.8333333,Chla,B2
+wb2:lake hume,25,200,1.0,Chla,B2
+wb2:lake jindabyne,19,60,0.96666664,Chla,B2
+wb2:lake kasumigaura,27,100,1.0,Chla,B2
+wb2:lake kummerow,17,40,0.5,Chla,B2
+wb2:lake michigan,13,120,0.35,Chla,B2
+wb2:lake pamamaroo,16,40,1.0,Chla,B2
+wb2:lake poygan,10,60,0.9,Chla,B2
+wb2:lake rotoiti,10,20,1.0,Chla,B2
+wb2:lake rotoma,16,40,0.775,Chla,B2
+wb2:liangzi lake,43,380,0.99473685,Chla,B2
+wb2:mantova,63,140,0.8857143,Chla,B2
+wb2:trasimeno,10,140,0.32857144,Chla,B2
+wb2:wuhan east lake,37,140,1.0,Chla,B2
+wb2:bronkhorstspruit,18,20,0.95,Chla,TRC
+wb2:burrinjuck dam,15,100,1.0,Chla,TRC
+wb2:como,8,60,0.48333332,Chla,TRC
+wb2:garda,70,340,0.9382353,Chla,TRC
+wb2:guiana,8,20,1.0,Chla,TRC
+wb2:high rock lake,96,1240,0.9032258,Chla,TRC
+wb2:hou lake,45,180,0.7222222,Chla,TRC
+wb2:lake erie,64,660,0.9075758,Chla,TRC
+wb2:lake hume,25,200,1.0,Chla,TRC
+wb2:lake jindabyne,19,60,0.98333335,Chla,TRC
+wb2:lake kasumigaura,27,100,1.0,Chla,TRC
+wb2:lake kummerow,17,40,0.5,Chla,TRC
+wb2:lake michigan,13,120,0.45,Chla,TRC
+wb2:lake pamamaroo,16,40,1.0,Chla,TRC
+wb2:lake poygan,10,60,0.96666664,Chla,TRC
+wb2:lake rotoiti,10,20,1.0,Chla,TRC
+wb2:lake rotoma,16,40,0.875,Chla,TRC
+wb2:liangzi lake,43,380,0.9973684,Chla,TRC
+wb2:mantova,63,140,0.92142856,Chla,TRC
+wb2:trasimeno,10,140,0.41428572,Chla,TRC
+wb2:wuhan east lake,37,140,1.0,Chla,TRC
+wb2:bronkhorstspruit,18,20,0.9,Chla,B8
+wb2:burrinjuck dam,15,100,1.0,Chla,B8
+wb2:como,8,60,0.78333336,Chla,B8
+wb2:garda,70,340,0.9882353,Chla,B8
+wb2:guiana,8,20,1.0,Chla,B8
+wb2:high rock lake,96,1240,0.9677419,Chla,B8
+wb2:hou lake,45,180,0.82222223,Chla,B8
+wb2:lake erie,64,660,0.8954545,Chla,B8
+wb2:lake hume,25,200,1.0,Chla,B8
+wb2:lake jindabyne,19,60,1.0,Chla,B8
+wb2:lake kasumigaura,27,100,1.0,Chla,B8
+wb2:lake kummerow,17,40,0.975,Chla,B8
+wb2:lake michigan,13,120,0.95,Chla,B8
+wb2:lake pamamaroo,16,40,1.0,Chla,B8
+wb2:lake poygan,10,60,0.93333334,Chla,B8
+wb2:lake rotoiti,10,20,1.0,Chla,B8
+wb2:lake rotoma,16,40,0.95,Chla,B8
+wb2:liangzi lake,43,380,0.98157895,Chla,B8
+wb2:mantova,63,140,0.92142856,Chla,B8
+wb2:trasimeno,10,140,0.55,Chla,B8
+wb2:wuhan east lake,37,140,1.0,Chla,B8

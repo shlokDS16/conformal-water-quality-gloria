@@ -1,0 +1,70 @@
+wb,n_samples,n_rows,cov,target,method
+wb2:baltic sea,14,20,0.1,TSS,B2
+wb2:blowering reservoir,17,40,1.0,TSS,B2
+wb2:bronkhorstspruit,15,20,1.0,TSS,B2
+wb2:burrinjuck dam,20,100,0.99,TSS,B2
+wb2:garda,77,300,0.86333334,TSS,B2
+wb2:guiana,25,120,1.0,TSS,B2
+wb2:hawke bay,51,580,0.9137931,TSS,B2
+wb2:high rock lake,84,1120,0.9767857,TSS,B2
+wb2:lake erie,79,660,0.9409091,TSS,B2
+wb2:lake hume,30,180,0.95555556,TSS,B2
+wb2:lake jindabyne,25,60,0.78333336,TSS,B2
+wb2:lake joemoisa,16,20,1.0,TSS,B2
+wb2:lake kasumigaura,21,100,0.93,TSS,B2
+wb2:lake koorkula valgjarv,16,20,0.95,TSS,B2
+wb2:lake kummerow,22,40,0.95,TSS,B2
+wb2:lake michigan,18,120,0.8833333,TSS,B2
+wb2:lake pamamaroo,24,40,0.8,TSS,B2
+wb2:lake peipsi,92,440,0.9704546,TSS,B2
+wb2:lake poygan,12,60,1.0,TSS,B2
+wb2:lake rotoma,13,20,1.0,TSS,B2
+wb2:mantova,55,140,1.0,TSS,B2
+wb2:plum island estuary,46,120,1.0,TSS,B2
+wb2:trasimeno,10,120,1.0,TSS,B2
+wb2:baltic sea,14,20,0.2,TSS,TRC
+wb2:blowering reservoir,17,40,1.0,TSS,TRC
+wb2:bronkhorstspruit,15,20,1.0,TSS,TRC
+wb2:burrinjuck dam,20,100,1.0,TSS,TRC
+wb2:garda,77,300,0.86,TSS,TRC
+wb2:guiana,25,120,1.0,TSS,TRC
+wb2:hawke bay,51,580,0.92068964,TSS,TRC
+wb2:high rock lake,84,1120,0.9794643,TSS,TRC
+wb2:lake erie,79,660,0.96060604,TSS,TRC
+wb2:lake hume,30,180,0.9722222,TSS,TRC
+wb2:lake jindabyne,25,60,0.8333333,TSS,TRC
+wb2:lake joemoisa,16,20,1.0,TSS,TRC
+wb2:lake kasumigaura,21,100,0.92,TSS,TRC
+wb2:lake koorkula valgjarv,16,20,0.95,TSS,TRC
+wb2:lake kummerow,22,40,1.0,TSS,TRC
+wb2:lake michigan,18,120,0.9166667,TSS,TRC
+wb2:lake pamamaroo,24,40,0.875,TSS,TRC
+wb2:lake peipsi,92,440,0.9795455,TSS,TRC
+wb2:lake poygan,12,60,1.0,TSS,TRC
+wb2:lake rotoma,13,20,0.95,TSS,TRC
+wb2:mantova,55,140,1.0,TSS,TRC
+wb2:plum island estuary,46,120,1.0,TSS,TRC
+wb2:trasimeno,10,120,1.0,TSS,TRC
+wb2:baltic sea,14,20,0.95,TSS,B8
+wb2:blowering reservoir,17,40,0.95,TSS,B8
+wb2:bronkhorstspruit,15,20,1.0,TSS,B8
+wb2:burrinjuck dam,20,100,1.0,TSS,B8
+wb2:garda,77,300,1.0,TSS,B8
+wb2:guiana,25,120,1.0,TSS,B8
+wb2:hawke bay,51,580,0.94482756,TSS,B8
+wb2:high rock lake,84,1120,0.99375,TSS,B8
+wb2:lake erie,79,660,0.969697,TSS,B8
+wb2:lake hume,30,180,0.96666664,TSS,B8
+wb2:lake jindabyne,25,60,1.0,TSS,B8
+wb2:lake joemoisa,16,20,1.0,TSS,B8
+wb2:lake kasumigaura,21,100,0.91,TSS,B8
+wb2:lake koorkula valgjarv,16,20,0.95,TSS,B8
+wb2:lake kummerow,22,40,0.975,TSS,B8
+wb2:lake michigan,18,120,1.0,TSS,B8
+wb2:lake pamamaroo,24,40,0.825,TSS,B8
+wb2:lake peipsi,92,440,0.9704546,TSS,B8
+wb2:lake poygan,12,60,1.0,TSS,B8
+wb2:lake rotoma,13,20,1.0,TSS,B8
+wb2:mantova,55,140,1.0,TSS,B8
+wb2:plum island estuary,46,120,1.0,TSS,B8
+wb2:trasimeno,10,120,0.9583333,TSS,B8

@@ -1,0 +1,13 @@
+set,protocol,target,n_scenes,n_rows_after_positivity,n_pairs_valid,n_pairs_labelled,n_wb_labelled,min20_pass,n_dropped_nonpositive
+N,loose,Chla,98,331,324,206,22,True,119
+N,loose,TSS,98,331,324,223,24,True,119
+N,strict,Chla,98,331,231,153,17,False,119
+N,strict,TSS,98,331,231,164,19,False,119
+P,loose,Chla,166,611,602,390,60,True,171
+P,loose,TSS,166,611,602,418,78,True,171
+P,strict,Chla,166,611,387,258,38,True,171
+P,strict,TSS,166,611,387,280,50,True,171
+C,loose,Chla,152,587,569,361,61,True,195
+C,loose,TSS,152,587,569,402,77,True,195
+C,strict,Chla,152,587,362,243,34,True,195
+C,strict,TSS,152,587,362,262,45,True,195

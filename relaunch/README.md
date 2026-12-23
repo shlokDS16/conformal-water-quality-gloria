@@ -1,8 +1,9 @@
-# relaunch: Sentinel-2 ACOLITE match-up test (release v2.0.0)
+# relaunch: Sentinel-2 ACOLITE match-up test and preregistered replication (release v2.1.0)
 
 Code, preregistration and derived results for "Atmospheric correction residuals in model training versus
 conformal calibration for Sentinel-2 water-quality prediction intervals" (S. K. Goenka, G. Khekare;
-manuscript submitted to Remote Sensing of Environment). Date: 2026-12-22.
+manuscript prepared for Remote Sensing of Environment). Date: 2026-12-23. Release v2.0.0 (2026-12-22) held the
+confirmatory ACOLITE test; v2.1.0 adds the replication R5 (section "Replication R5" below).
 
 ## Content
 
@@ -12,7 +13,7 @@ manuscript submitted to Remote Sensing of Environment). Date: 2026-12-22.
 | `scripts/fullband/` | queue of Sentinel-2 scenes, ACOLITE run and extraction of the 3 x 3 pixel window per match-up, ACOLITE input table, orchestration of the confirmatory run. |
 | `scripts/relaunch/` | scene extraction and ACOLITE (`scene_acolite.py`), flow counts, site coordinates, scene maps, exploratory analyses E1 to E4, figure scripts (`figs/`), table builders, `check_numbers.py` (manuscript numbers against the ledger). |
 | `../src/relaunch/` | analysis modules imported by the scripts. `r4a2/` is the frozen confirmatory code (digest in `preregistration/code_hash.txt`). The scripts also import `src/config.py`, `src/conformal`, `src/models` of this repository. |
-| `results/ledger_core.csv` | results ledger: one row per quoted number (`key, est, lo, hi, n_reps, verdict, p`), 3,442 keys. |
+| `results/ledger_core.csv` | results ledger: one row per quoted number (`key, est, lo, hi, n_reps, verdict, p`), 8,562 keys (3,442 of v2.0.0 plus 5,120 of R5). |
 | `results/arms/` | per-arm result CSVs (summary, paired contrasts, hypotheses, decomposition, per-region, per-tercile, selection, d_KS): `acolite_loose_random`, `acolite_strict_random`, `acolite_loose_region`, `acolite_loose_contrib` (ACOLITE, confirmatory) and `aquacorr_acolite` (three-band replicate, aggregated only). |
 | `results/exploratory/` | exploratory grids E1 to E4 (post hoc, descriptive). |
 | `results/figdata/` | `flow_counts.csv` (pair flow of Table 1 and Fig. 2) and `site_coords.csv`. |
@@ -53,6 +54,31 @@ for the replicate. Seeds are fixed in the code (seed = 1000 rep + 10 fold + targ
 extraction needs a Copernicus Data Space account; the scripts read its credentials from the operating-system
 keyring (service `cdse`) at run time, and no credential is stored in any file.
 
+## Replication R5 (added in v2.1.0)
+
+A second internal preregistration (`preregistration/PREREG_R5.md`, SHA-256 fca7baea...c7df, frozen before any R5
+input was analysed; clarifications `PREREG_R5_A1.md`, 88034c6e...b48eb68d) tests the training-side finding on data not
+analysed before, with the frozen code above (digest unchanged): set N, ACOLITE on the 133 pass-3 scenes; set C, C2RCC
+(ESA SNAP 14.0.0, `c2rcc.msi`, defaults recorded in `preregistration/R5_C2RCC_BUILD.md`) on all 211 scenes; set P,
+the 78 scenes plus set N (secondary). Results, decision first: `preregistration/R5_RESULTS.md`.
+
+| Folder or file | Content |
+|---|---|
+| `preregistration/PREREG_R5*.md`, `*.sha256`, `R5_ANALYSIS_BUILD.md`, `R5_QA.md`, `R5_C2RCC_BUILD.md`, `r5_code_hash.txt`, `r5_prerun_hashes.txt` | replication preregistration, addendum, build notes, C2RCC QA (satellite against satellite only), hashes of every R5 file recorded before the first analysis call |
+| `scripts/r5/` | download and processing controller, C2RCC graph (`c2rcc_graph.xml`) and scene runner, table builder (`build_tables.py`), frozen-command runner (`run_r5.py`), primary tests and Holm column (`contrasts_r5.py`), cross-processor wrapper (`xproc_r5.py`), ledger writer (`ledger_r5.py`), results table (`r5_table.py`) |
+| `results/r5/inputs/` | input tables of sets N, P (ACOLITE) and C (C2RCC) in the frozen loader format, and `counts.csv` (water bodies per set, protocol and target) |
+| `results/r5/c2rcc_pixel_table.csv` | C2RCC pixel table of the 782 match-up pairs (3 x 3 median Rrs B1 to B6, valid count) |
+| `results/r5/replication_scenes_211.csv` | all 211 scenes with L1C product name, product identifier, queue pass and status |
+| `results/r5/arms/` | per-set result CSVs of the frozen analysis (loose and strict) |
+| `results/r5/analysis/` | `primary.csv` (8 primary tests), `holm.csv`, `contrasts.csv`, `setC_on_N.csv`, `repro_check.csv`, `r5_results_table.md` |
+| `results/r5/xproc/xproc_contrasts.csv` | secondary analysis 6 (ACOLITE residual pool, C2RCC test inputs) |
+| `results/ledger_r5.csv` | the `r5.*` and `r5_<set>.*` keys (also appended to `results/ledger_core.csv`, now 8,562 keys) |
+
+Commands (after the folder layout of "Reproduce"): `py -3.14 scripts/r5/build_tables.py --sets N,P,C`, then
+`run_r5.py --set N|C|P`, `contrasts_r5.py`, `xproc_r5.py run ... && xproc_r5.py summarize --out r5_xproc`,
+`ledger_r5.py`, `r5_table.py` (full arguments in `preregistration/R5_ANALYSIS_BUILD.md`). C2RCC needs ESA SNAP
+14.0.0 (`gpt`); the downloads use the same keyring credentials as above.
+
 ## Manuscript numbers and ledger keys
 
 Every number in the manuscript is tied to a key of `results/ledger_core.csv` by a `% key:` comment in the
@@ -66,6 +92,7 @@ at the printed precision. Key families:
 | `a4.<target>...` | diagnostic of assumption A4 (residual norm and band residuals against the label) |
 | `expl.E1` to `expl.E4` | exploratory grids (post hoc) |
 | `dev_sen2cor_*` | Sen2Cor development results, shown for transparency, not confirmatory |
+| `r5.primary`, `r5.holm`, `r5.contrast`, `r5.setC_on_N`, `r5.xproc`, `r5.counts`, `r5.repro`, `r5_<N|C|P>[_strict].<target>...` | replication R5: primary tests, Holm column, contrasts, secondary analyses, counts, reproduction check, per-set arms |
 | `flow:<step>.<column>` | counts from `results/figdata/flow_counts.csv` (scenes, pairs, water bodies per step) |
 
 The digests quoted in Supplementary Table S1 are those of `PREREG_R4_A2.md` (589b4714...), `tuned_params.json`

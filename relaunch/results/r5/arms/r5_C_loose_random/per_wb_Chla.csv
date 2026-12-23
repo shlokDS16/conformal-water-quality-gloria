@@ -1,0 +1,184 @@
+wb,n_samples,n_rows,cov,target,method
+wb2:ba be lake,33,80,1.0,Chla,B2
+wb2:blowering reservoir,16,20,1.0,Chla,B2
+wb2:bronkhorstspruit,15,20,1.0,Chla,B2
+wb2:burrinjuck dam,30,100,0.99,Chla,B2
+wb2:cannon,14,20,0.6,Chla,B2
+wb2:como,27,80,0.7125,Chla,B2
+wb2:elysian,16,20,0.0,Chla,B2
+wb2:francis,15,20,1.0,Chla,B2
+wb2:garda,120,520,0.9346154,Chla,B2
+wb2:guiana,27,60,0.98333335,Chla,B2
+wb2:hauroko,13,20,0.0,Chla,B2
+wb2:hawke bay,27,60,0.53333336,Chla,B2
+wb2:hibara,25,40,1.0,Chla,B2
+wb2:high rock lake,136,1600,0.773125,Chla,B2
+wb2:hou lake,33,100,0.27,Chla,B2
+wb2:ibitinga reservoir,37,140,0.9714286,Chla,B2
+wb2:lac vieux desert,18,60,1.0,Chla,B2
+wb2:lake bonney,22,40,1.0,Chla,B2
+wb2:lake dartmouth,14,20,0.5,Chla,B2
+wb2:lake erie,90,700,0.7014286,Chla,B2
+wb2:lake hume,41,280,1.0,Chla,B2
+wb2:lake humuhumu,15,20,0.95,Chla,B2
+wb2:lake jindabyne,24,100,0.9,Chla,B2
+wb2:lake kahuparere,13,20,1.0,Chla,B2
+wb2:lake karaka,13,20,1.0,Chla,B2
+wb2:lake kasumigaura,29,140,0.9357143,Chla,B2
+wb2:lake kummerow,26,60,1.0,Chla,B2
+wb2:lake loch katrine,13,20,1.0,Chla,B2
+wb2:lake mendota,21,60,1.0,Chla,B2
+wb2:lake michigan,24,180,0.50555557,Chla,B2
+wb2:lake mokeno,14,20,1.0,Chla,B2
+wb2:lake ohakuri,19,40,0.9,Chla,B2
+wb2:lake okareka,21,40,0.975,Chla,B2
+wb2:lake okataina,22,40,1.0,Chla,B2
+wb2:lake ototoa,14,20,1.0,Chla,B2
+wb2:lake pamamaroo,21,40,1.0,Chla,B2
+wb2:lake poygan,20,80,0.625,Chla,B2
+wb2:lake pupuke,13,20,1.0,Chla,B2
+wb2:lake rotoehu,30,80,1.0,Chla,B2
+wb2:lake rotoiti,28,60,1.0,Chla,B2
+wb2:lake rotoma,25,80,0.975,Chla,B2
+wb2:lake rotorua,13,20,0.15,Chla,B2
+wb2:lake sheppard,15,20,1.0,Chla,B2
+wb2:lake tutira,23,40,0.4,Chla,B2
+wb2:lake vanern,14,20,1.0,Chla,B2
+wb2:lake wanaka,22,40,0.55,Chla,B2
+wb2:lake winnebago,18,60,0.98333335,Chla,B2
+wb2:lake winneconne,13,20,1.0,Chla,B2
+wb2:liangzi lake,71,600,0.73333335,Chla,B2
+wb2:mamiraua,13,20,0.95,Chla,B2
+wb2:mantova,89,240,0.85,Chla,B2
+wb2:metonga lake,9,20,1.0,Chla,B2
+wb2:monowai,21,40,0.65,Chla,B2
+wb2:north sea,13,20,0.75,Chla,B2
+wb2:pine lake,19,60,1.0,Chla,B2
+wb2:poyang lake,46,320,1.0,Chla,B2
+wb2:sakatah,17,20,0.15,Chla,B2
+wb2:te anau,27,60,0.13333334,Chla,B2
+wb2:trasimeno,16,240,0.675,Chla,B2
+wb2:vaal,26,40,1.0,Chla,B2
+wb2:wuhan east lake,47,180,0.8388889,Chla,B2
+wb2:ba be lake,33,80,1.0,Chla,TRC
+wb2:blowering reservoir,16,20,1.0,Chla,TRC
+wb2:bronkhorstspruit,15,20,1.0,Chla,TRC
+wb2:burrinjuck dam,30,100,0.95,Chla,TRC
+wb2:cannon,14,20,0.5,Chla,TRC
+wb2:como,27,80,0.775,Chla,TRC
+wb2:elysian,16,20,0.0,Chla,TRC
+wb2:francis,15,20,0.95,Chla,TRC
+wb2:garda,120,520,0.9096154,Chla,TRC
+wb2:guiana,27,60,0.98333335,Chla,TRC
+wb2:hauroko,13,20,0.0,Chla,TRC
+wb2:hawke bay,27,60,0.45,Chla,TRC
+wb2:hibara,25,40,1.0,Chla,TRC
+wb2:high rock lake,136,1600,0.79375,Chla,TRC
+wb2:hou lake,33,100,0.18,Chla,TRC
+wb2:ibitinga reservoir,37,140,0.98571426,Chla,TRC
+wb2:lac vieux desert,18,60,1.0,Chla,TRC
+wb2:lake bonney,22,40,1.0,Chla,TRC
+wb2:lake dartmouth,14,20,0.35,Chla,TRC
+wb2:lake erie,90,700,0.69,Chla,TRC
+wb2:lake hume,41,280,0.99642855,Chla,TRC
+wb2:lake humuhumu,15,20,1.0,Chla,TRC
+wb2:lake jindabyne,24,100,0.89,Chla,TRC
+wb2:lake kahuparere,13,20,1.0,Chla,TRC
+wb2:lake karaka,13,20,1.0,Chla,TRC
+wb2:lake kasumigaura,29,140,0.92142856,Chla,TRC
+wb2:lake kummerow,26,60,1.0,Chla,TRC
+wb2:lake loch katrine,13,20,1.0,Chla,TRC
+wb2:lake mendota,21,60,1.0,Chla,TRC
+wb2:lake michigan,24,180,0.48333332,Chla,TRC
+wb2:lake mokeno,14,20,1.0,Chla,TRC
+wb2:lake ohakuri,19,40,0.95,Chla,TRC
+wb2:lake okareka,21,40,0.95,Chla,TRC
+wb2:lake okataina,22,40,0.95,Chla,TRC
+wb2:lake ototoa,14,20,1.0,Chla,TRC
+wb2:lake pamamaroo,21,40,1.0,Chla,TRC
+wb2:lake poygan,20,80,0.6625,Chla,TRC
+wb2:lake pupuke,13,20,1.0,Chla,TRC
+wb2:lake rotoehu,30,80,0.9875,Chla,TRC
+wb2:lake rotoiti,28,60,1.0,Chla,TRC
+wb2:lake rotoma,25,80,0.975,Chla,TRC
+wb2:lake rotorua,13,20,0.05,Chla,TRC
+wb2:lake sheppard,15,20,1.0,Chla,TRC
+wb2:lake tutira,23,40,0.35,Chla,TRC
+wb2:lake vanern,14,20,1.0,Chla,TRC
+wb2:lake wanaka,22,40,0.5,Chla,TRC
+wb2:lake winnebago,18,60,1.0,Chla,TRC
+wb2:lake winneconne,13,20,1.0,Chla,TRC
+wb2:liangzi lake,71,600,0.67833334,Chla,TRC
+wb2:mamiraua,13,20,0.95,Chla,TRC
+wb2:mantova,89,240,0.82916665,Chla,TRC
+wb2:metonga lake,9,20,1.0,Chla,TRC
+wb2:monowai,21,40,0.65,Chla,TRC
+wb2:north sea,13,20,0.95,Chla,TRC
+wb2:pine lake,19,60,1.0,Chla,TRC
+wb2:poyang lake,46,320,1.0,Chla,TRC
+wb2:sakatah,17,20,0.1,Chla,TRC
+wb2:te anau,27,60,0.05,Chla,TRC
+wb2:trasimeno,16,240,0.6041667,Chla,TRC
+wb2:vaal,26,40,1.0,Chla,TRC
+wb2:wuhan east lake,47,180,0.8611111,Chla,TRC
+wb2:ba be lake,33,80,1.0,Chla,B8
+wb2:blowering reservoir,16,20,1.0,Chla,B8
+wb2:bronkhorstspruit,15,20,1.0,Chla,B8
+wb2:burrinjuck dam,30,100,0.93,Chla,B8
+wb2:cannon,14,20,0.45,Chla,B8
+wb2:como,27,80,0.675,Chla,B8
+wb2:elysian,16,20,0.05,Chla,B8
+wb2:francis,15,20,0.85,Chla,B8
+wb2:garda,120,520,0.9288462,Chla,B8
+wb2:guiana,27,60,0.98333335,Chla,B8
+wb2:hauroko,13,20,0.2,Chla,B8
+wb2:hawke bay,27,60,0.55,Chla,B8
+wb2:hibara,25,40,1.0,Chla,B8
+wb2:high rock lake,136,1600,0.759375,Chla,B8
+wb2:hou lake,33,100,0.24,Chla,B8
+wb2:ibitinga reservoir,37,140,0.94285715,Chla,B8
+wb2:lac vieux desert,18,60,1.0,Chla,B8
+wb2:lake bonney,22,40,1.0,Chla,B8
+wb2:lake dartmouth,14,20,0.35,Chla,B8
+wb2:lake erie,90,700,0.67142856,Chla,B8
+wb2:lake hume,41,280,0.99642855,Chla,B8
+wb2:lake humuhumu,15,20,0.95,Chla,B8
+wb2:lake jindabyne,24,100,0.89,Chla,B8
+wb2:lake kahuparere,13,20,1.0,Chla,B8
+wb2:lake karaka,13,20,1.0,Chla,B8
+wb2:lake kasumigaura,29,140,1.0,Chla,B8
+wb2:lake kummerow,26,60,1.0,Chla,B8
+wb2:lake loch katrine,13,20,1.0,Chla,B8
+wb2:lake mendota,21,60,1.0,Chla,B8
+wb2:lake michigan,24,180,0.49444443,Chla,B8
+wb2:lake mokeno,14,20,1.0,Chla,B8
+wb2:lake ohakuri,19,40,0.925,Chla,B8
+wb2:lake okareka,21,40,1.0,Chla,B8
+wb2:lake okataina,22,40,1.0,Chla,B8
+wb2:lake ototoa,14,20,1.0,Chla,B8
+wb2:lake pamamaroo,21,40,1.0,Chla,B8
+wb2:lake poygan,20,80,0.575,Chla,B8
+wb2:lake pupuke,13,20,1.0,Chla,B8
+wb2:lake rotoehu,30,80,0.9875,Chla,B8
+wb2:lake rotoiti,28,60,1.0,Chla,B8
+wb2:lake rotoma,25,80,0.9625,Chla,B8
+wb2:lake rotorua,13,20,0.1,Chla,B8
+wb2:lake sheppard,15,20,1.0,Chla,B8
+wb2:lake tutira,23,40,0.4,Chla,B8
+wb2:lake vanern,14,20,1.0,Chla,B8
+wb2:lake wanaka,22,40,0.575,Chla,B8
+wb2:lake winnebago,18,60,0.96666664,Chla,B8
+wb2:lake winneconne,13,20,0.95,Chla,B8
+wb2:liangzi lake,71,600,0.69166666,Chla,B8
+wb2:mamiraua,13,20,1.0,Chla,B8
+wb2:mantova,89,240,0.8208333,Chla,B8
+wb2:metonga lake,9,20,1.0,Chla,B8
+wb2:monowai,21,40,0.65,Chla,B8
+wb2:north sea,13,20,0.7,Chla,B8
+wb2:pine lake,19,60,1.0,Chla,B8
+wb2:poyang lake,46,320,1.0,Chla,B8
+wb2:sakatah,17,20,0.1,Chla,B8
+wb2:te anau,27,60,0.16666667,Chla,B8
+wb2:trasimeno,16,240,0.625,Chla,B8
+wb2:vaal,26,40,1.0,Chla,B8
+wb2:wuhan east lake,47,180,0.7722222,Chla,B8

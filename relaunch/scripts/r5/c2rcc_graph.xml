@@ -1,0 +1,52 @@
+<graph id="r5_c2rcc_msi">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <parameters><file>${input}</file></parameters>
+  </node>
+  <node id="Resample">
+    <operator>Resample</operator>
+    <sources><sourceProduct refid="Read"/></sources>
+    <parameters>
+      <referenceBand>B2</referenceBand>
+      <upsampling>Nearest</upsampling>
+      <downsampling>First</downsampling>
+      <flagDownsampling>First</flagDownsampling>
+    </parameters>
+  </node>
+  <node id="Subset">
+    <operator>Subset</operator>
+    <sources><sourceProduct refid="Resample"/></sources>
+    <parameters>
+      <geoRegion>${region}</geoRegion>
+      <subSamplingX>1</subSamplingX>
+      <subSamplingY>1</subSamplingY>
+      <fullSwath>false</fullSwath>
+      <copyMetadata>false</copyMetadata>
+    </parameters>
+  </node>
+  <node id="C2RCC">
+    <operator>c2rcc.msi</operator>
+    <sources><sourceProduct refid="Subset"/></sources>
+    <parameters>
+      <netSet>C2RCC-Nets</netSet>
+      <salinity>35.0</salinity>
+      <temperature>15.0</temperature>
+      <ozone>330.0</ozone>
+      <press>1000.0</press>
+      <elevation>0.0</elevation>
+      <useEcmwfAuxData>false</useEcmwfAuxData>
+      <outputAsRrs>true</outputAsRrs>
+      <outputKd>false</outputKd>
+      <outputUncertainties>false</outputUncertainties>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources><sourceProduct refid="C2RCC"/></sources>
+    <parameters>
+      <file>${output}</file>
+      <formatName>NetCDF4-CF</formatName>
+    </parameters>
+  </node>
+</graph>

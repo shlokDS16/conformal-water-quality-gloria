@@ -1,0 +1,115 @@
+wb,n_samples,n_rows,cov,target,method
+wb2:bronkhorstspruit,14,20,1.0,Chla,B2
+wb2:burrinjuck dam,18,100,0.96,Chla,B2
+wb2:cannon,13,20,1.0,Chla,B2
+wb2:como,21,80,0.65,Chla,B2
+wb2:francis,14,20,1.0,Chla,B2
+wb2:garda,119,480,0.87916666,Chla,B2
+wb2:guiana,16,40,1.0,Chla,B2
+wb2:hawke bay,17,40,0.9,Chla,B2
+wb2:high rock lake,116,1420,0.89929575,Chla,B2
+wb2:hou lake,29,80,0.7125,Chla,B2
+wb2:ibitinga reservoir,21,80,0.9875,Chla,B2
+wb2:iseo,57,100,1.0,Chla,B2
+wb2:lake bonney,10,20,1.0,Chla,B2
+wb2:lake erie,54,260,0.81153846,Chla,B2
+wb2:lake hume,22,120,0.9916667,Chla,B2
+wb2:lake jindabyne,19,60,1.0,Chla,B2
+wb2:lake kasumigaura,22,140,1.0,Chla,B2
+wb2:lake loch katrine,12,20,1.0,Chla,B2
+wb2:lake michigan,14,100,0.28,Chla,B2
+wb2:lake ohakuri,16,40,0.95,Chla,B2
+wb2:lake okareka,13,40,1.0,Chla,B2
+wb2:lake ototoa,13,20,0.95,Chla,B2
+wb2:lake pamamaroo,18,80,0.8875,Chla,B2
+wb2:lake poygan,12,60,1.0,Chla,B2
+wb2:lake rotoehu,21,60,0.98333335,Chla,B2
+wb2:lake rotoiti,11,20,1.0,Chla,B2
+wb2:lake rotoma,22,80,1.0,Chla,B2
+wb2:lake whangape,13,20,0.95,Chla,B2
+wb2:lake winneconne,7,20,1.0,Chla,B2
+wb2:liangzi lake,67,720,0.9916667,Chla,B2
+wb2:mamiraua,14,20,1.0,Chla,B2
+wb2:mantova,74,200,0.905,Chla,B2
+wb2:monowai,15,40,0.15,Chla,B2
+wb2:poyang lake,19,160,1.0,Chla,B2
+wb2:roodeplaat,27,80,1.0,Chla,B2
+wb2:sakatah,15,20,1.0,Chla,B2
+wb2:trasimeno,9,180,0.29444444,Chla,B2
+wb2:wuhan east lake,29,100,1.0,Chla,B2
+wb2:bronkhorstspruit,14,20,0.9,Chla,TRC
+wb2:burrinjuck dam,18,100,0.99,Chla,TRC
+wb2:cannon,13,20,1.0,Chla,TRC
+wb2:como,21,80,0.6625,Chla,TRC
+wb2:francis,14,20,1.0,Chla,TRC
+wb2:garda,119,480,0.88125,Chla,TRC
+wb2:guiana,16,40,1.0,Chla,TRC
+wb2:hawke bay,17,40,0.925,Chla,TRC
+wb2:high rock lake,116,1420,0.9140845,Chla,TRC
+wb2:hou lake,29,80,0.7375,Chla,TRC
+wb2:ibitinga reservoir,21,80,0.9875,Chla,TRC
+wb2:iseo,57,100,1.0,Chla,TRC
+wb2:lake bonney,10,20,1.0,Chla,TRC
+wb2:lake erie,54,260,0.8153846,Chla,TRC
+wb2:lake hume,22,120,1.0,Chla,TRC
+wb2:lake jindabyne,19,60,1.0,Chla,TRC
+wb2:lake kasumigaura,22,140,1.0,Chla,TRC
+wb2:lake loch katrine,12,20,1.0,Chla,TRC
+wb2:lake michigan,14,100,0.3,Chla,TRC
+wb2:lake ohakuri,16,40,0.95,Chla,TRC
+wb2:lake okareka,13,40,1.0,Chla,TRC
+wb2:lake ototoa,13,20,0.95,Chla,TRC
+wb2:lake pamamaroo,18,80,0.875,Chla,TRC
+wb2:lake poygan,12,60,1.0,Chla,TRC
+wb2:lake rotoehu,21,60,0.98333335,Chla,TRC
+wb2:lake rotoiti,11,20,1.0,Chla,TRC
+wb2:lake rotoma,22,80,1.0,Chla,TRC
+wb2:lake whangape,13,20,1.0,Chla,TRC
+wb2:lake winneconne,7,20,1.0,Chla,TRC
+wb2:liangzi lake,67,720,0.99722224,Chla,TRC
+wb2:mamiraua,14,20,1.0,Chla,TRC
+wb2:mantova,74,200,0.925,Chla,TRC
+wb2:monowai,15,40,0.225,Chla,TRC
+wb2:poyang lake,19,160,1.0,Chla,TRC
+wb2:roodeplaat,27,80,1.0,Chla,TRC
+wb2:sakatah,15,20,1.0,Chla,TRC
+wb2:trasimeno,9,180,0.2888889,Chla,TRC
+wb2:wuhan east lake,29,100,1.0,Chla,TRC
+wb2:bronkhorstspruit,14,20,0.8,Chla,B8
+wb2:burrinjuck dam,18,100,0.97,Chla,B8
+wb2:cannon,13,20,1.0,Chla,B8
+wb2:como,21,80,0.8875,Chla,B8
+wb2:francis,14,20,1.0,Chla,B8
+wb2:garda,119,480,0.9770833,Chla,B8
+wb2:guiana,16,40,1.0,Chla,B8
+wb2:hawke bay,17,40,1.0,Chla,B8
+wb2:high rock lake,116,1420,0.9612676,Chla,B8
+wb2:hou lake,29,80,0.875,Chla,B8
+wb2:ibitinga reservoir,21,80,0.975,Chla,B8
+wb2:iseo,57,100,1.0,Chla,B8
+wb2:lake bonney,10,20,1.0,Chla,B8
+wb2:lake erie,54,260,0.9153846,Chla,B8
+wb2:lake hume,22,120,1.0,Chla,B8
+wb2:lake jindabyne,19,60,0.98333335,Chla,B8
+wb2:lake kasumigaura,22,140,0.98571426,Chla,B8
+wb2:lake loch katrine,12,20,0.95,Chla,B8
+wb2:lake michigan,14,100,0.96,Chla,B8
+wb2:lake ohakuri,16,40,1.0,Chla,B8
+wb2:lake okareka,13,40,1.0,Chla,B8
+wb2:lake ototoa,13,20,0.95,Chla,B8
+wb2:lake pamamaroo,18,80,1.0,Chla,B8
+wb2:lake poygan,12,60,1.0,Chla,B8
+wb2:lake rotoehu,21,60,0.93333334,Chla,B8
+wb2:lake rotoiti,11,20,1.0,Chla,B8
+wb2:lake rotoma,22,80,1.0,Chla,B8
+wb2:lake whangape,13,20,1.0,Chla,B8
+wb2:lake winneconne,7,20,1.0,Chla,B8
+wb2:liangzi lake,67,720,0.98888886,Chla,B8
+wb2:mamiraua,14,20,1.0,Chla,B8
+wb2:mantova,74,200,0.91,Chla,B8
+wb2:monowai,15,40,0.975,Chla,B8
+wb2:poyang lake,19,160,1.0,Chla,B8
+wb2:roodeplaat,27,80,1.0,Chla,B8
+wb2:sakatah,15,20,1.0,Chla,B8
+wb2:trasimeno,9,180,0.5555556,Chla,B8
+wb2:wuhan east lake,29,100,1.0,Chla,B8

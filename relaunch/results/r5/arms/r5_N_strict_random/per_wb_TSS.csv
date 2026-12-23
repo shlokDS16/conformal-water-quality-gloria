@@ -1,0 +1,52 @@
+wb,n_samples,n_rows,cov,target,method
+wb2:blowering reservoir,6,20,1.0,TSS,B2
+wb2:burrinjuck dam,14,60,0.98333335,TSS,B2
+wb2:garda,66,280,0.825,TSS,B2
+wb2:guiana,16,100,1.0,TSS,B2
+wb2:hawke bay,43,580,0.9086207,TSS,B2
+wb2:high rock lake,94,1100,0.97818184,TSS,B2
+wb2:lake erie,43,260,0.98846155,TSS,B2
+wb2:lake hume,18,100,1.0,TSS,B2
+wb2:lake jindabyne,8,20,1.0,TSS,B2
+wb2:lake joemoisa,18,20,1.0,TSS,B2
+wb2:lake kasumigaura,32,100,0.92,TSS,B2
+wb2:lake michigan,11,100,0.72,TSS,B2
+wb2:lake pamamaroo,18,40,0.875,TSS,B2
+wb2:lake peipsi,45,220,1.0,TSS,B2
+wb2:lake rotoma,11,20,1.0,TSS,B2
+wb2:mantova,26,100,1.0,TSS,B2
+wb2:plum island estuary,25,80,1.0,TSS,B2
+wb2:blowering reservoir,6,20,1.0,TSS,TRC
+wb2:burrinjuck dam,14,60,0.98333335,TSS,TRC
+wb2:garda,66,280,0.825,TSS,TRC
+wb2:guiana,16,100,1.0,TSS,TRC
+wb2:hawke bay,43,580,0.91034484,TSS,TRC
+wb2:high rock lake,94,1100,0.97545457,TSS,TRC
+wb2:lake erie,43,260,0.99230766,TSS,TRC
+wb2:lake hume,18,100,1.0,TSS,TRC
+wb2:lake jindabyne,8,20,1.0,TSS,TRC
+wb2:lake joemoisa,18,20,1.0,TSS,TRC
+wb2:lake kasumigaura,32,100,0.9,TSS,TRC
+wb2:lake michigan,11,100,0.75,TSS,TRC
+wb2:lake pamamaroo,18,40,0.9,TSS,TRC
+wb2:lake peipsi,45,220,1.0,TSS,TRC
+wb2:lake rotoma,11,20,1.0,TSS,TRC
+wb2:mantova,26,100,1.0,TSS,TRC
+wb2:plum island estuary,25,80,1.0,TSS,TRC
+wb2:blowering reservoir,6,20,0.9,TSS,B8
+wb2:burrinjuck dam,14,60,0.98333335,TSS,B8
+wb2:garda,66,280,1.0,TSS,B8
+wb2:guiana,16,100,1.0,TSS,B8
+wb2:hawke bay,43,580,0.93793106,TSS,B8
+wb2:high rock lake,94,1100,0.99,TSS,B8
+wb2:lake erie,43,260,0.9692308,TSS,B8
+wb2:lake hume,18,100,1.0,TSS,B8
+wb2:lake jindabyne,8,20,1.0,TSS,B8
+wb2:lake joemoisa,18,20,1.0,TSS,B8
+wb2:lake kasumigaura,32,100,0.9,TSS,B8
+wb2:lake michigan,11,100,1.0,TSS,B8
+wb2:lake pamamaroo,18,40,0.825,TSS,B8
+wb2:lake peipsi,45,220,0.98636365,TSS,B8
+wb2:lake rotoma,11,20,0.95,TSS,B8
+wb2:mantova,26,100,1.0,TSS,B8
+wb2:plum island estuary,25,80,1.0,TSS,B8

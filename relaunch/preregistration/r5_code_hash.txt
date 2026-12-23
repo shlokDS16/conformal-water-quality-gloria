@@ -1,0 +1,8 @@
+code_hash_sha256 42c4a0d32c5890c7af8e4978740cc71b03cfccda838439335431f63dc3adaec8
+files (sorted, concatenated in this order): build_tables.py, contrasts_r5.py, ledger_r5.py, run_r5.py, xproc_r5.py
+e79ce8ace6171b55b1a513a013541fd2fc0ab7923e46b710f9c26ebba5710342  scripts/r5/build_tables.py
+1dc0efdad9943d8671b49f66cffdeda7f7078eb00180aef9607d4923d1a4e588  scripts/r5/contrasts_r5.py
+9f64ea59d8b6a038fed7d1a2e89b651a1e97686af9dbd8a7154bf93fe9cb3ac2  scripts/r5/ledger_r5.py
+4fb60d28934282c5b0ee32278504d2ef01055c5b33e13de323254203013a7eba  scripts/r5/run_r5.py
+0532f0c1428c37b809652bf6483c98526f6f6851ab9958919522ff576d8f8d96  scripts/r5/xproc_r5.py
+excluded: scripts/r5/c2rcc_scene.py, scripts/r5/run_pipeline_r5.py (other implementer; lead hashes at the end)

@@ -5,7 +5,7 @@ Code and derived data for the manuscript submitted to Remote Sensing of Environm
 **Authors**: Shlok Kumar Goenka (<shlok.goenka2023@vitstudent.ac.in>) and Ganesh Khekare
 (<ganesh.khekare@vit.ac.in>, corresponding author), School of Computer Science and Engineering,
 Vellore Institute of Technology, Vellore, India.
-Version v2.0.0, 2026-12-22.
+Version v2.1.0, 2026-12-23 (adds the preregistered replication R5: 133 new Sentinel-2 scenes and the C2RCC processor; see `relaunch/README.md`).
 
 ## What this release holds
 
@@ -250,7 +250,7 @@ memory-bound (it used about 3.5 GB of the 12 GB available). Output: 9,926 files,
 
 ### Citing this work (earlier analysis)
 
-See `CITATION.cff`. Cite the article when it appears, this repository (release v2.0.0 for the
+See `CITATION.cff`. Cite the article when it appears, this repository (release v2.1.0 for the
 Sentinel-2 analysis) and GLORIA for the underlying measurements.
 
 ### Licence

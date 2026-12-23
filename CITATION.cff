@@ -7,8 +7,8 @@ abstract: >-
   intervals for chlorophyll-a and total suspended solids, with GLORIA in situ reflectance and a
   three-band replicate on AquaCorr-Global.
 type: software
-version: "v2.0.0"
-date-released: "2026-12-22"
+version: "v2.1.0"
+date-released: "2026-12-23"
 license: MIT
 authors:
   - family-names: Goenka

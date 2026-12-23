@@ -1,0 +1,16 @@
+target,hyp,what,est,lo,hi,rule,verdict,note,p_one_sided
+TSS,H11,"Delta_AC(B2, f0) > 0 (clean base, A2-0.10)",0.10651170064055723,0.004264105525448619,0.28233587344295147,CI lower > 0,supported,,
+TSS,H11_fstar,"Delta_AC(B2, f*) (descriptive)",0.03288491303010363,-0.04211209842788803,0.10180981450491434,descriptive,descriptive,,
+TSS,H12,Delta_AC(f0) - Delta_AC(3-band f0) > 0,0.0048729763884028665,-0.16498769832708113,0.2018350932189403,CI lower > 0,not supported,,
+TSS,H12_fstar,Delta_AC(fstar) - Delta_AC(3-band f0) > 0 (descriptive),-0.06875381122205074,-0.22600800439729676,0.039594638573767195,descriptive,descriptive,,
+TSS,H13,TRC coverage CI lower >= 0.85 and point <= 0.95,0.9598126525621989,0.8980124684752634,0.9963702359346641,lo>=0.85 & est<=0.95,not supported,inf share 0.000,
+TSS,H14,interval score TRC - B2 < 0,-0.0303725464678392,-0.1780890861848148,0.06618603500577465,CI upper < 0 (and inf share <= 0.5),not supported,,
+TSS,H14b,interval score TRC(f*) - B2(f0) < 0 (secondary),-0.5579131633043289,-1.4459530289016163,0.1421465773778675,CI upper < 0,not supported,,
+TSS,H13&H14,method claim (intersection-union),,,,H13 and H14,not supported,,
+TSS,H15:B7,interval score TRC - B7 < 0 (Holm over 4),-0.33078621536856745,-1.314954529939257,0.25713466349115344,Holm 0.05,not supported,B7 inf share 0.000; reps 20,0.14592703648175911
+TSS,H15:B8,interval score TRC - B8 < 0 (Holm over 4),-0.31111654859923693,-1.7440924228425292,0.280267609919885,Holm 0.05,not supported,B8 inf share 0.266; reps 20,0.21689155422288856
+TSS,H15:B9,interval score TRC - B9 < 0 (Holm over 4),,,,Holm 0.05,not run,B9 inf share nan; reps 0,1.0
+TSS,H15:B10,interval score TRC - B10 < 0 (Holm over 4),,,,Holm 0.05,not run,B10 inf share nan; reps 0,1.0
+TSS,H16:m10,interval score TRC_m - B4_m < 0 (m=10),3.4716689005132026e-05,-0.25266540768742535,0.17850793002996893,CI upper < 0,not supported,B4_m inf share 0.000,
+TSS,H16:mall,interval score TRC_m - B4_m < 0 (m=all),-0.01218188539510825,-0.30038856317182205,0.23157322922847645,CI upper < 0 (descriptive),descriptive,B4_m inf share 0.000,
+TSS,H19,lowest-tercile (true) coverage TRC - B2 > 0,0.0022020202020202107,-0.03076923076923066,0.04447201607915896,CI lower > 0,not supported,,

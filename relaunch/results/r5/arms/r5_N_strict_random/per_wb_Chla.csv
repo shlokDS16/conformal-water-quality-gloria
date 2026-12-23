@@ -1,0 +1,43 @@
+wb,n_samples,n_rows,cov,target,method
+wb2:burrinjuck dam,14,60,0.95,Chla,B2
+wb2:garda,50,300,0.91333336,Chla,B2
+wb2:high rock lake,83,1220,0.87786883,Chla,B2
+wb2:hou lake,18,80,0.4875,Chla,B2
+wb2:lake erie,34,260,0.8384615,Chla,B2
+wb2:lake hume,14,100,1.0,Chla,B2
+wb2:lake jindabyne,9,20,1.0,Chla,B2
+wb2:lake kasumigaura,18,100,1.0,Chla,B2
+wb2:lake michigan,11,100,0.15,Chla,B2
+wb2:lake pamamaroo,12,40,1.0,Chla,B2
+wb2:lake rotoma,9,40,0.8,Chla,B2
+wb2:liangzi lake,34,380,0.98421055,Chla,B2
+wb2:mantova,46,100,0.89,Chla,B2
+wb2:wuhan east lake,19,100,1.0,Chla,B2
+wb2:burrinjuck dam,14,60,0.96666664,Chla,TRC
+wb2:garda,50,300,0.9266667,Chla,TRC
+wb2:high rock lake,83,1220,0.9057377,Chla,TRC
+wb2:hou lake,18,80,0.55,Chla,TRC
+wb2:lake erie,34,260,0.8230769,Chla,TRC
+wb2:lake hume,14,100,1.0,Chla,TRC
+wb2:lake jindabyne,9,20,1.0,Chla,TRC
+wb2:lake kasumigaura,18,100,1.0,Chla,TRC
+wb2:lake michigan,11,100,0.19,Chla,TRC
+wb2:lake pamamaroo,12,40,1.0,Chla,TRC
+wb2:lake rotoma,9,40,0.85,Chla,TRC
+wb2:liangzi lake,34,380,1.0,Chla,TRC
+wb2:mantova,46,100,0.86,Chla,TRC
+wb2:wuhan east lake,19,100,1.0,Chla,TRC
+wb2:burrinjuck dam,14,60,0.98333335,Chla,B8
+wb2:garda,50,300,0.95666665,Chla,B8
+wb2:high rock lake,83,1220,0.9508197,Chla,B8
+wb2:hou lake,18,80,0.7125,Chla,B8
+wb2:lake erie,34,260,0.8269231,Chla,B8
+wb2:lake hume,14,100,1.0,Chla,B8
+wb2:lake jindabyne,9,20,1.0,Chla,B8
+wb2:lake kasumigaura,18,100,0.99,Chla,B8
+wb2:lake michigan,11,100,0.98,Chla,B8
+wb2:lake pamamaroo,12,40,1.0,Chla,B8
+wb2:lake rotoma,9,40,0.825,Chla,B8
+wb2:liangzi lake,34,380,0.97894734,Chla,B8
+wb2:mantova,46,100,0.88,Chla,B8
+wb2:wuhan east lake,19,100,1.0,Chla,B8
