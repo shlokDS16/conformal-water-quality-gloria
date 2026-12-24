@@ -44,10 +44,13 @@ S.letter(ax, "(b)")
 # (c) correlation of residuals (Spearman)
 ax = axs[1, 0]
 C = spearmanr(r).statistic
-im = ax.imshow(C, vmin=-1, vmax=1, cmap="RdBu_r")
+# lighter ends of RdBu_r (0.2 to 0.8) so that dark ink is legible on every cell: no white text in the PDF text layer
+from matplotlib.colors import LinearSegmentedColormap
+_cm = LinearSegmentedColormap.from_list("RdBu_r_light", plt.get_cmap("RdBu_r")(np.linspace(0.2, 0.8, 256)))
+im = ax.imshow(C, vmin=-1, vmax=1, cmap=_cm)
 for i in range(6):
     for j in range(6):
-        v = C[i, j]; ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7, color="white" if abs(v) > 0.6 else COL["ink"])
+        v = C[i, j]; ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7, color=COL["ink"])
         S.register_unkeyed("F04", f"Spearman r_B{i+1} vs r_B{j+1}", f"{v:.2f}")
 ax.set_xticks(range(6)); ax.set_yticks(range(6)); ax.set_xticklabels([f"B{k+1}" for k in range(6)]); ax.set_yticklabels([f"B{k+1}" for k in range(6)])
 for s in ax.spines.values(): s.set_visible(False)

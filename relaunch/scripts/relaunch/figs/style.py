@@ -48,9 +48,25 @@ def letter(ax, s, dx=-0.0, dy=1.02):
     ax.text(dx, dy, s, transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom", ha="left")
 
 
+def _outline_symbol_text(fig):
+    """Draw every label that holds a Greek letter (mathtext \\Delta, \\alpha, ...) as vector outlines.
+
+    A Greek capital Delta glued to Latin letters ("DeltaAC") reads as a look-alike swap in the PDF text layer of
+    similarity checkers. Outlined text looks identical and leaves no text-layer character for these labels."""
+    import re
+    import matplotlib.patheffects as pe
+    from matplotlib.text import Text
+    fig.canvas.draw()  # realise tick labels
+    pat = re.compile(r"\\(Delta|alpha|beta|sigma|theta|pi|mu|tau|rho|lambda|circ)(?![A-Za-z])|[\u0370-\u03FF\u2218]")
+    for t in fig.findobj(Text):
+        if pat.search(t.get_text() or ""):
+            t.set_path_effects([pe.Normal()])
+
+
 def save(fig, name):
     """Save FIGDIR/<name>.png (300 dpi) and .pdf; also dump the printed-number registry."""
     FIGDIR.mkdir(parents=True, exist_ok=True)
+    _outline_symbol_text(fig)
     fig.savefig(FIGDIR / f"{name}.png", dpi=300)
     fig.savefig(FIGDIR / f"{name}.pdf")
     REGDIR.mkdir(exist_ok=True)

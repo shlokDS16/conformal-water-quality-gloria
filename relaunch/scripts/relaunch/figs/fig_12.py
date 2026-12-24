@@ -50,11 +50,11 @@ for r, (D_, (lo, hi), cm, cl, L) in enumerate(specs):
         for s_ in ax.spines.values(): s_.set_visible(False)
         ax.set_xlim(-0.5, w - 0.5); ax.set_ylim(h - 0.5, -0.5)
         if r == 1:
-            ax.set_xticks([x for x, _ in xt]); ax.set_xticklabels([f"{t:.1f}$^\\circ$E" for _, t in xt]); ax.tick_params(axis="x", length=2, pad=1.5)
+            ax.set_xticks([x for x, _ in xt]); ax.set_xticklabels([f"{t:.1f}\u00b0E" for _, t in xt]); ax.tick_params(axis="x", length=2, pad=1.5)
         else:
             ax.set_xticks([])
         if c == 0:
-            ax.set_yticks([y for y, _ in yt]); ax.set_yticklabels([f"{t:.1f}$^\\circ$N" for _, t in yt]); ax.tick_params(axis="y", length=2, pad=1.5)
+            ax.set_yticks([y for y, _ in yt]); ax.set_yticklabels([f"{t:.1f}\u00b0N" for _, t in yt]); ax.tick_params(axis="y", length=2, pad=1.5)
         else:
             ax.set_yticks([])
         ax.text(0.0, 1.0, L[c], transform=ax.transAxes, va="top", ha="left", fontsize=9, fontweight="bold", bbox=dict(fc="white", ec="none", pad=1.0, alpha=0.85))
